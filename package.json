@@ -1,0 +1,53 @@
+{
+  "name": "@miragari/aigc-capabilities",
+  "version": "0.1.0",
+  "description": "AIGC 能力定义（直连各家官方接口：火山方舟 Seedream、Seedance……），配合 @miragari/async-exec 使用。AIGC capability definitions for @miragari/async-exec, calling each vendor's official API directly.",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/maoxinxin-xd/aigc-capabilities.git" },
+  "homepage": "https://github.com/maoxinxin-xd/aigc-capabilities#readme",
+  "bugs": { "url": "https://github.com/maoxinxin-xd/aigc-capabilities/issues" },
+  "keywords": ["aigc", "seedream", "seedance", "volcengine", "ark", "image-generation", "video-generation", "async-exec", "capability", "json-schema"],
+  "engines": { "node": ">=20" },
+  "sideEffects": false,
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/src/index.d.ts", "default": "./dist/src/index.js" },
+    "./capabilities/*": "./capabilities/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo",
+    "capabilities/README.md",
+    "capabilities/*/capability.json",
+    "capabilities/*/CAPABILITY.md",
+    "capabilities/*/README.md",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "cap": "tsx node_modules/@miragari/async-exec/dist/bin.js",
+    "capabilities:build": "npm run -s cap -- build capabilities && npm run -s cap -- build archive",
+    "capabilities:check": "npm run -s cap -- build capabilities --check && npm run -s cap -- build archive --check",
+    "validate": "npm run -s cap -- validate capabilities archive",
+    "test": "node --import tsx --test test/*.test.ts",
+    "live:seedream-pro": "tsx scripts/live-seedream-pro.ts",
+    "prepublishOnly": "npm run typecheck && npm run capabilities:check && npm run validate && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "@miragari/async-exec": "^0.3.0"
+  },
+  "devDependencies": {
+    "@miragari/async-exec": "file:../async-exec",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
