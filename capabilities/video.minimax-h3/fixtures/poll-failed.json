@@ -1,0 +1,18 @@
+{
+  "task": {
+    "id": "id-000",
+    "model": "MiniMax-H3",
+    "status": "failed",
+    "error": {
+      "code": "2013",
+      "message": "content[1].image_url: media hostname resolution failed"
+    },
+    "created_at": 1796281755,
+    "updated_at": 1796281755,
+    "resolution": "768P",
+    "duration": 4,
+    "usage": {},
+    "ratio": "adaptive",
+    "task_type": "generation"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "request_id": "request_id-000",
+  "model": "wan2.7-i2v",
+  "output": {
+    "task_id": "task_id-000",
+    "task_status": "SUCCEEDED",
+    "submit_time": "2026-12-03 15:10:02.641",
+    "scheduled_time": "2026-12-03 15:10:02.714",
+    "end_time": "2026-12-03 15:13:03.784",
+    "orig_prompt": "柔和光晕缓缓流动，固定镜头",
+    "video_url": "https://cdn.example.com/asset.mp4"
+  },
+  "usage": {
+    "duration": 5,
+    "input_video_duration": 0,
+    "output_video_duration": 5,
+    "video_count": 1,
+    "SR": 720
+  }
+}

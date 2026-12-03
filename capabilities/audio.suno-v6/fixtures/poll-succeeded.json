@@ -1,0 +1,64 @@
+{
+  "code": 200,
+  "msg": "success",
+  "data": {
+    "taskId": "taskId-000",
+    "parentMusicId": "",
+    "param": "{\"callBackUrl\":\"https://example.com/suno-callback\",\"customMode\":false,\"instrumental\":true,\"model\":\"V6\",\"prompt\":\"A short calm acoustic piano piece\"}",
+    "response": {
+      "taskId": "taskId-000",
+      "sunoData": [
+        {
+          "id": "id-000",
+          "prompt": "[Instrumental]",
+          "title": "Soft Rain Window",
+          "tags": "Acoustic piano ballad with a gentle 68 BPM pulse, flowing left-hand arpeggios and simple right-hand melody; verse-like opening stays bare with felted piano and soft pedal, middle section adds a warm low-string pad and subtle brushed dynamics, final section returns to solo piano with a lingering cadence. Light room reverb, faint key noise, delicate pedal lifts, intimate close-mic mix with a soft and natural finish., acoustic",
+          "createTime": 1796281837054,
+          "duration": 198,
+          "audio_url": "https://cdn.example.com/asset.mp3",
+          "source_audio_url": "",
+          "stream_audio_url": "https://cdn.example.com/asset.mp3",
+          "source_stream_audio_url": "https://cdn.example.com/asset.mp3",
+          "image_url": "https://cdn.example.com/asset.jpeg",
+          "source_image_url": "https://cdn.example.com/asset.jpeg",
+          "model_name": "chirp-hawk",
+          "audioUrl": "https://cdn.example.com/asset.mp3",
+          "sourceAudioUrl": "",
+          "streamAudioUrl": "https://cdn.example.com/asset.mp3",
+          "sourceStreamAudioUrl": "https://cdn.example.com/asset.mp3",
+          "imageUrl": "https://cdn.example.com/asset.jpeg",
+          "sourceImageUrl": "https://cdn.example.com/asset.jpeg",
+          "modelName": "chirp-hawk"
+        },
+        {
+          "id": "id-000",
+          "prompt": "[Instrumental]",
+          "title": "Soft Rain Window",
+          "tags": "Acoustic piano ballad with a gentle 68 BPM pulse, flowing left-hand arpeggios and simple right-hand melody; verse-like opening stays bare with felted piano and soft pedal, middle section adds a warm low-string pad and subtle brushed dynamics, final section returns to solo piano with a lingering cadence. Light room reverb, faint key noise, delicate pedal lifts, intimate close-mic mix with a soft and natural finish., acoustic",
+          "createTime": 1796281837054,
+          "duration": 188.24,
+          "audio_url": "https://cdn.example.com/asset.mp3",
+          "source_audio_url": "",
+          "stream_audio_url": "https://cdn.example.com/asset.mp3",
+          "source_stream_audio_url": "https://cdn.example.com/asset.mp3",
+          "image_url": "https://cdn.example.com/asset.jpeg",
+          "source_image_url": "https://cdn.example.com/asset.jpeg",
+          "model_name": "chirp-hawk",
+          "audioUrl": "https://cdn.example.com/asset.mp3",
+          "sourceAudioUrl": "",
+          "streamAudioUrl": "https://cdn.example.com/asset.mp3",
+          "sourceStreamAudioUrl": "https://cdn.example.com/asset.mp3",
+          "imageUrl": "https://cdn.example.com/asset.jpeg",
+          "sourceImageUrl": "https://cdn.example.com/asset.jpeg",
+          "modelName": "chirp-hawk"
+        }
+      ]
+    },
+    "status": "SUCCESS",
+    "type": "chirp-hawk",
+    "operationType": "generate",
+    "errorCode": null,
+    "errorMessage": null,
+    "createTime": 1796281803000
+  }
+}

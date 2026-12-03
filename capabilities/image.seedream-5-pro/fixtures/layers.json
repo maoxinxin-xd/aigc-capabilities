@@ -1,0 +1,88 @@
+{
+  "model": "doubao-seedream-5-0-pro-260628",
+  "created": 1796271096,
+  "data": [
+    {
+      "url": "https://cdn.example.com/layers_base.jpeg",
+      "size": "1248x832",
+      "output_format": "jpeg",
+      "z_index": 0,
+      "background": "opaque"
+    },
+    {
+      "url": "https://cdn.example.com/layers_layer_1.png",
+      "size": "1248x579",
+      "output_format": "png",
+      "z_index": 1,
+      "bounding_box": {
+        "absolute": [
+          0,
+          253,
+          1248,
+          832
+        ],
+        "normalized": [
+          0,
+          304,
+          1000,
+          1000
+        ]
+      },
+      "name": "冬日雪景背景",
+      "description": "提取完整的冬日户外雪景背景，包含雪地、带红果的灌丛、湖泊、积雪山林与天空，不包含前景的猫和围巾",
+      "background": "transparent"
+    },
+    {
+      "url": "https://cdn.example.com/layers_layer_2.png",
+      "size": "562x986",
+      "output_format": "png",
+      "z_index": 2,
+      "bounding_box": {
+        "absolute": [
+          453,
+          131,
+          832,
+          796
+        ],
+        "normalized": [
+          363,
+          157,
+          667,
+          957
+        ]
+      },
+      "name": "橘色虎斑猫",
+      "description": "提取图中坐在雪地上的橘色虎斑猫本体，不包含佩戴的围巾和背景雪地景物",
+      "background": "transparent"
+    },
+    {
+      "url": "https://cdn.example.com/layers_layer_3.png",
+      "size": "603x833",
+      "output_format": "png",
+      "z_index": 3,
+      "bounding_box": {
+        "absolute": [
+          482,
+          288,
+          758,
+          669
+        ],
+        "normalized": [
+          386,
+          346,
+          607,
+          804
+        ]
+      },
+      "name": "红色针织围巾",
+      "description": "提取图中橘猫颈部佩戴的带有白色流苏的红色针织围巾，不包含猫的毛发和其他背景元素",
+      "background": "transparent"
+    }
+  ],
+  "usage": {
+    "input_images": 1,
+    "generated_images": 4,
+    "output_tokens": 16544,
+    "total_tokens": 16544
+  }
+}

@@ -2,7 +2,7 @@
 
 # video.seedance-2-5-flash
 
-版本 `1` · 状态 `experimental` · 标签 `video` `seedance` `volcengine`
+版本 `2` · 状态 `stable` · 标签 `video` `seedance` `volcengine`
 
 Seedance 2.5 flash（火山方舟，直连官方接口）：文生视频、首帧 / 首尾帧生视频、全模态参考生视频（图片 10 张 / 视频 5 个 / 音频 5 段）、视频编辑与延长。输出 480p / 720p，4–30 秒，可带同步音频。异步任务，通常数分钟完成；按 token 计费（有最低用量）。视频链接 24 小时有效、最多下载 100 次。
 
@@ -316,6 +316,7 @@ Seedance 2.5 flash（火山方舟，直连官方接口）：文生视频、首�
 
 | id | 匹配 | 范围 | 建议动作 | 说明 |
 |---|---|---|---|---|
+| `invalid-media` | regex /resource download failed\|Error while downloading/ | 全部 | `fix_input` | 参考图片、视频或音频无法下载：检查 URL 是否公网可访问、是否过期，或格式是否符合要求。 |
 | `real-person` | contains "PrivacyInformation" | 全部 | `fix_input` | 参考图或视频里可能有真人人脸，平台不接受。换成本账号 30 天内由 Seedance 生成的人像视频、预置虚拟人像（asset://），或已授权的真人素材。 |
 | `sensitive-content` | contains "SensitiveContentDetected" | 全部 | `fix_input` | 输入或生成内容未通过内容安全审核（错误码里的 Input/Output 指出是输入还是输出）。修改提示词或素材后重试。 |
 | `task-type-constraint` | contains "TaskTypeConstraint" | 全部 | `fix_input` | 参数与模型判定的任务类型不兼容：首帧 / 首尾帧、编辑、延长只支持 ratio=adaptive，编辑还要求 duration=-1、待编辑视频 4–30 秒。按报错里的 Issues 修改。 |
@@ -325,6 +326,17 @@ Seedance 2.5 flash（火山方舟，直连官方接口）：文生视频、首�
 | `rate-limited` | status 429 | 全部 | `wait` | 触发方舟限流（RPM / TPM）。SDK 已按 Retry-After 退避，仍失败请稍后再试或申请提高配额。 |
 | `auth` | status 401/403 | 全部 | `ask_user` | API Key 无效或没有权限：检查 ARK_API_KEY，确认 Key 与模型属于同一账号和地域。 |
 | `outcome-unknown` | status 500/502/503/504 | 全部 |  | 结果不明：任务可能已经创建并会计费。不要重新提交；到方舟控制台按时间查找任务，确认后用 resolve() 给结论（有任务就 track 接上）。 |
+
+## 验证状态
+
+最近验证：**2026-12-03**
+
+直连火山方舟实测通过：text 场景（480p、16:9、4s、generate_audio=false，约 28s 完成，completion_tokens=38830），轮询返回字段与 completion.result 映射完全一致；零费用探测确认 resolution=4k 被上游 400 拒绝。未实测：first_frame / first_last_frame / reference / edit / extend、generate_audio=true、720p、mov 输出、return_last_frame、cancel。
+
+证据：
+
+- `capabilities/video.seedance-2-5-flash/fixtures/poll-succeeded.json`
+- `test/seedance.test.ts`
 
 ## 自定义字段（`x-`）
 

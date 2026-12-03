@@ -2,6 +2,25 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)（0.x 阶段次版本号可能包含不兼容变更）。
 
+## 0.2.0 — 2026-12-03
+
+### 已实测并升级为 stable / Verified & Promoted to stable
+
+- `image.seedream-5-pro`（version 2）：完成直连实测（文生图 / 图生图 / 图生透明 RGBA / 图层拆分 `size=auto`）与错误目录修正（`Error while downloading`），补齐脱敏固件与回放测试。
+- `video.seedance-2-5`、`video.seedance-2-5-flash`（version 2）：完成直连 `text` 场景实测（480p / 4s）与零费用边界探测，补齐脱敏固件与 `invalid-media` 错误规则。
+
+### 新增能力 / Added Capabilities
+
+- **火山方舟 Seedream 5.5**：`image.seedream-5-5`（`doubao-seedream-5-5-261028`，支持 `generate` / `layers` / `rgba`、`4K` 与 `layer_decomposition_options`），已完成官方直连实测并升为 `stable`。
+- **OpenAI GPT Image 2.6**：`image.gpt-image-2-6-sunburst`、`image.gpt-image-2-6-flare`（`generate` `/images/generations` + `edit` `/images/edits` JSON），已完成官方直连实测并升为 `stable`。
+- **Google Gemini**：`image.gemini-3-pro-image`、`image.gemini-3-1-flash-image`（标准 Gemini `/v1beta/models/<model>:generateContent` 协议 + `x-goog-api-key` 请求头，支持覆盖 `BASE_URL` 走兼容代理），已通过 `baidu_sg` 代理完成文生图与图生图实测并升为 `stable`。
+- **阿里云百炼 DashScope**：`image.qwen-image-3-pro`、`image.wan-2-7-image-pro`、`video.wan-2-7-t2v`、`video.wan-2-7-i2v`，全部采用最新 2.7/3.0 模型完成官方直连实测与边界探测并升为 `stable`（`wan2.7-t2v` 采用 `resolution` + `ratio`，`wan2.7-i2v` 采用 `input.media` 首尾帧/音频驱动结构）。
+- **可灵 Kling**：`video.kling-v3`（`text` / `image` 场景，支持 HS256 JWT `KLING_TOKEN` 与 3–15 秒、std/pro/master/4k、sound），已完成新加坡节点直连实测并升为 `stable`。
+- **MiniMax**：`video.minimax-h3`（海螺 3 `MiniMax-H3`，新版 `/v2/video_generation` + `/v2/query/video_generation/{task_id}` 协议，支持 `text` 与多模态 `content[]` 参考、480P/768P/2K、4–15 秒，轮询直接返回视频 URL），已完成官方直连实测并升为 `stable`。
+- **ElevenLabs**：`audio.elevenlabs-v4`（`eleven_v4`，`/with-timestamps` 同步返回 `audio_base64` 与字级时间戳），已完成官方直连实测并升为 `stable`。
+- **Tripo3D**：`model3d.tripo-v3-5`（OpenAPI v3 `v3.5-20261108`，`text` / `image` 场景，带进度提取），已完成官方直连实测并升为 `stable`。
+- **Suno**：`audio.suno-v6`（SunoAPI.org `V6`，`simple` / `custom` 场景，映射 `data.response.sunoData`），已完成直连实测并升为 `stable`。
+
 ## 0.1.0 — 首个版本 / First release
 
 从 [async-exec](https://github.com/maoxinxin-xd/async-exec) 仓库拆出，独立维护、独立发版。需要 `@miragari/async-exec` ≥ 0.3.0。

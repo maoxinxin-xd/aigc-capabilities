@@ -1,0 +1,27 @@
+{
+  "code": 0,
+  "message": "SUCCEED",
+  "request_id": "request_id-000",
+  "data": {
+    "task_id": "task_id-000",
+    "task_status": "succeed",
+    "task_info": {},
+    "task_result": {
+      "videos": [
+        {
+          "id": "id-000",
+          "url": "https://cdn.example.com/asset.mp4",
+          "duration": "3.041"
+        }
+      ]
+    },
+    "task_status_msg": "",
+    "created_at": 1796280926439,
+    "updated_at": 1796281104736,
+    "final_unit_deduction": "0",
+    "final_balance_deduction": {
+      "quota": "0.2268",
+      "list_price": "0.252"
+    }
+  }
+}

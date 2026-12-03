@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/maoxinxin-xd/async-exec/main/schema/capability.schema.json",
   "schemaVersion": 1,
   "id": "video.seedance-2-5",
-  "version": "1",
-  "status": "experimental",
+  "version": "2",
+  "status": "stable",
   "tags": [
     "video",
     "seedance",
@@ -1117,6 +1117,14 @@
   ],
   "errors": [
     {
+      "id": "invalid-media",
+      "match": {
+        "regex": "resource download failed|Error while downloading"
+      },
+      "hint": "参考图片、视频或音频无法下载：检查 URL 是否公网可访问、是否过期，或格式是否符合要求。",
+      "nextAction": "fix_input"
+    },
+    {
       "id": "real-person",
       "match": {
         "contains": "PrivacyInformation"
@@ -1198,6 +1206,15 @@
       "hint": "结果不明：任务可能已经创建并会计费。不要重新提交；到方舟控制台按时间查找任务，确认后用 resolve() 给结论（有任务就 track 接上）。"
     }
   ],
+  "verified": {
+    "date": "2026-12-03",
+    "notes": "直连火山方舟实测通过：text 场景（480p、16:9、4s、generate_audio=false，约 190s 完成，completion_tokens=38830），轮询返回字段与 completion.result 映射完全一致；零费用探测确认不可下载参考图返回 InvalidParameter + resource download failed。未实测：first_frame / first_last_frame / reference / edit / extend、generate_audio=true、720p/1080p/4k、mov 输出、return_last_frame、cancel。",
+    "evidence": [
+      "capabilities/video.seedance-2-5/fixtures/poll-succeeded.json",
+      "capabilities/video.seedance-2-5/fixtures/error-invalid-image.json",
+      "test/seedance.test.ts"
+    ]
+  },
   "execution": {
     "driver": "http",
     "submit": {

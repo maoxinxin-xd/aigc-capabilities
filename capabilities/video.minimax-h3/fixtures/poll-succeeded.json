@@ -1,0 +1,25 @@
+{
+  "task": {
+    "id": "id-000",
+    "model": "MiniMax-H3",
+    "status": "succeeded",
+    "created_at": 1796281803,
+    "updated_at": 1796281927,
+    "content": {
+      "url": "https://cdn.example.com/asset.mp4"
+    },
+    "resolution": "480P",
+    "duration": 4,
+    "usage": {
+      "total_seconds": 4,
+      "input_seconds": 0,
+      "output_seconds": 4,
+      "input_image_count": 0,
+      "total_tokens": 65100,
+      "prompt_tokens": 0,
+      "completion_tokens": 65100
+    },
+    "ratio": "16:9",
+    "task_type": "generation"
+  }
+}

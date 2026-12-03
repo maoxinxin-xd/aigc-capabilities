@@ -1,0 +1,56 @@
+{
+  "audio_base64": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA",
+  "alignment": {
+    "characters": [
+      "H",
+      "e",
+      "l",
+      "l",
+      "o",
+      "."
+    ],
+    "character_start_times_seconds": [
+      0,
+      0.288,
+      0.336,
+      0.384,
+      0.432,
+      0.48
+    ],
+    "character_end_times_seconds": [
+      0.288,
+      0.336,
+      0.384,
+      0.432,
+      0.48,
+      0.8
+    ]
+  },
+  "normalized_alignment": {
+    "characters": [
+      "H",
+      "e",
+      "l",
+      "l",
+      "o",
+      "."
+    ],
+    "character_start_times_seconds": [
+      0,
+      0.288,
+      0.336,
+      0.384,
+      0.432,
+      0.48
+    ],
+    "character_end_times_seconds": [
+      0.288,
+      0.336,
+      0.384,
+      0.432,
+      0.48,
+      0.8
+    ]
+  },
+  "quality_check": null
+}

@@ -1,0 +1,8 @@
+{
+  "status": 400,
+  "body": {
+    "request_id": "00000000-0000-0000-0000-000000000000",
+    "code": "InvalidParameter",
+    "message": "URL hostname cannot be resolved: https://invalid.invalid/none.png"
+  }
+}

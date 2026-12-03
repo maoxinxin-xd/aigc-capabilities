@@ -4,11 +4,25 @@
 
 | 目录 | 能力 | 状态 |
 |---|---|---|
-| [`image.seedream-5-pro/`](image.seedream-5-pro/) | Seedream 5.0 pro（火山方舟直连）：文生图 / 图生图 / 多图融合 / 图层拆分 / 图生透明 | 🧪 按官方文档编写并用模拟上游测试，**尚未真实调用** |
-| [`video.seedance-2-5/`](video.seedance-2-5/) | Seedance 2.5（火山方舟直连）：文生 / 首帧 / 首尾帧 / 全模态参考 / 视频编辑 / 视频延长 | 🧪 同上 |
-| [`video.seedance-2-5-flash/`](video.seedance-2-5-flash/) | Seedance 2.5 flash（火山方舟直连）：同上，素材上限与分辨率更低 | 🧪 同上 |
+| [`image.seedream-5-pro/`](image.seedream-5-pro/) | Seedream 5.0 pro（火山方舟直连）：文生图 / 图生图 / 多图融合 / 图层拆分 / 图生透明 | ✅ 已实测（`stable` v2） |
+| [`image.seedream-5-5/`](image.seedream-5-5/) | Seedream 5.5（火山方舟直连）：最新旗舰文生图 / 图生图 / 4K / 图层拆分选项 / 图生透明 | ✅ 已实测（`stable` v1） |
+| [`video.seedance-2-5/`](video.seedance-2-5/) | Seedance 2.5（火山方舟直连）：文生 / 首帧 / 首尾帧 / 全模态参考 / 视频编辑 / 视频延长 | ✅ 已实测（`stable` v2） |
+| [`video.seedance-2-5-flash/`](video.seedance-2-5-flash/) | Seedance 2.5 flash（火山方舟直连）：同上，素材上限与分辨率更低 | ✅ 已实测（`stable` v2） |
+| [`image.gpt-image-2-6-sunburst/`](image.gpt-image-2-6-sunburst/) | OpenAI GPT Image 2.6 Sunburst（官方直连）：文生图 / JSON 图生图编辑（高精度） | ✅ 已实测（`stable` v1） |
+| [`image.gpt-image-2-6-flare/`](image.gpt-image-2-6-flare/) | OpenAI GPT Image 2.6 Flare（官方直连）：文生图 / JSON 图生图编辑（高速度） | ✅ 已实测（`stable` v1） |
+| [`image.gemini-3-pro-image/`](image.gemini-3-pro-image/) | Google Gemini 3 Pro Image（Gemini API 标准协议）：文生图 / 图生图编辑 | ✅ 已实测（`stable` v1） |
+| [`image.gemini-3-1-flash-image/`](image.gemini-3-1-flash-image/) | Google Gemini 3.1 Flash Image（Gemini API 标准协议）：快速生图 / 扩展宽长比 | ✅ 已实测（`stable` v1） |
+| [`image.qwen-image-3-pro/`](image.qwen-image-3-pro/) | 阿里云百炼通义千问图像 3.0 Pro（DashScope 直连）：文生图 / 图生图编辑 | ✅ 已实测（`stable` v1） |
+| [`image.wan-2-7-image-pro/`](image.wan-2-7-image-pro/) | 阿里云百炼通义万相 2.7 Image Pro（DashScope 直连）：文生图 / 多图参考 / 思考模式 | ✅ 已实测（`stable` v1） |
+| [`video.wan-2-7-t2v/`](video.wan-2-7-t2v/) | 阿里云百炼通义万相 2.7 文生视频（DashScope 异步直连） | ✅ 已实测（`stable` v1） |
+| [`video.wan-2-7-i2v/`](video.wan-2-7-i2v/) | 阿里云百炼通义万相 2.7 图生视频（DashScope 异步直连，`media` 首尾帧/音频驱动） | ✅ 已实测（`stable` v1） |
+| [`video.kling-v3/`](video.kling-v3/) | 可灵 Kling V3（官方直连，JWT 鉴权）：文生视频 / 图生视频 | ✅ 已实测（`stable` v1） |
+| [`video.minimax-h3/`](video.minimax-h3/) | MiniMax H3 / 海螺 3（官方 `/v2/video_generation` 直连）：文生 / 多模态参考视频 | ✅ 已实测（`stable` v1） |
+| [`audio.elevenlabs-v4/`](audio.elevenlabs-v4/) | ElevenLabs V4 语音合成（`/with-timestamps` 同步 JSON） | ✅ 已实测（`stable` v1） |
+| [`model3d.tripo-v3-5/`](model3d.tripo-v3-5/) | Tripo3D v3.5（OpenAPI v3 直连）：文生 3D / 图生 3D | ✅ 已实测（`stable` v1） |
+| [`audio.suno-v6/`](audio.suno-v6/) | Suno V6 音乐生成（SunoAPI.org）：灵感模式 / 自定义词曲 | ✅ 已实测（`stable` v1） |
 
-`_shared/` 放共享代码（方舟公共常量、Seedance 2.5 两个变体的定义工厂），不是能力目录。
+`_shared/` 放共享代码（方舟、OpenAI、Gemini、DashScope 的公共常量与定义工厂），不是能力目录。
 不再维护的定义归档在 [`../archive/`](../archive/)。经 Cindy 插件宿主调用的定义在 [async-exec-cindy](https://github.com/maoxinxin-xd/async-exec-cindy)。
 
 ## 一个能力目录里有什么

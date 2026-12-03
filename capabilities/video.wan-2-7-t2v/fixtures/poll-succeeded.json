@@ -1,0 +1,21 @@
+{
+  "request_id": "request_id-000",
+  "model": "wan2.7-t2v",
+  "output": {
+    "task_id": "task_id-000",
+    "task_status": "SUCCEEDED",
+    "submit_time": "2026-12-03 15:10:02.527",
+    "scheduled_time": "2026-12-03 15:10:02.609",
+    "end_time": "2026-12-03 15:11:26.981",
+    "orig_prompt": "一杯热茶在原木桌上缓缓冒出轻烟，自然窗光，固定镜头",
+    "video_url": "https://cdn.example.com/asset.mp4"
+  },
+  "usage": {
+    "duration": 5,
+    "input_video_duration": 0,
+    "output_video_duration": 5,
+    "video_count": 1,
+    "SR": 720,
+    "ratio": "16:9"
+  }
+}

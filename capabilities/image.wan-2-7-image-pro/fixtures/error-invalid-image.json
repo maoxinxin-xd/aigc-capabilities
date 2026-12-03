@@ -1,0 +1,8 @@
+{
+  "status": 400,
+  "body": {
+    "request_id": "00000000-0000-0000-0000-000000000000",
+    "code": "InvalidParameter",
+    "message": "Failed to download image from [https://invalid.invalid/none.png]: Cannot connect to host invalid.invalid:443 ssl:default [Name or service not known]"
+  }
+}

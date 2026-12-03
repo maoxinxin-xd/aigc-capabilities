@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/maoxinxin-xd/async-exec/main/schema/capability.schema.json",
   "schemaVersion": 1,
   "id": "image.seedream-5-pro",
-  "version": "1",
-  "status": "experimental",
+  "version": "2",
+  "status": "stable",
   "tags": [
     "image",
     "seedream",
@@ -370,7 +370,7 @@
     {
       "id": "invalid-image",
       "match": {
-        "contains": "InvalidImageURL"
+        "regex": "InvalidImageURL|Error while downloading|resource download failed"
       },
       "hint": "参考图无法读取：URL 为空、无法访问，或 Base64 格式不对（应为 data:image/<小写格式>;base64,…）。",
       "nextAction": "fix_input"
@@ -444,6 +444,17 @@
       "hint": "结果不明：上游可能已经出图并计费。不要重新提交；先到方舟控制台核对用量，再用 resolve() 给这个任务一个结论。"
     }
   ],
+  "verified": {
+    "date": "2026-12-03",
+    "notes": "直连火山方舟实测通过：generate 文生图（1K png，约 9s）、图生图（1K jpeg，约 51s）、rgba 图生透明（1K png/transparent，约 64s）、layers 图层拆分（size=auto，底图 + 3 透明图层，约 37s）；零费用探测确认 sequential_image_generation 被上游 400 拒绝、不可下载参考图返回 InvalidParameter + Error while downloading。未实测：多图融合（2–10 张）、宽x高像素写法、response_format=b64_json、watermark=true。",
+    "evidence": [
+      "capabilities/image.seedream-5-pro/fixtures/text2image.json",
+      "capabilities/image.seedream-5-pro/fixtures/rgba.json",
+      "capabilities/image.seedream-5-pro/fixtures/layers.json",
+      "capabilities/image.seedream-5-pro/fixtures/error-invalid-image.json",
+      "test/seedream-pro.test.ts"
+    ]
+  },
   "execution": {
     "driver": "http",
     "submit": {

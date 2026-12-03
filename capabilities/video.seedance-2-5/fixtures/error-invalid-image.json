@@ -1,0 +1,11 @@
+{
+  "status": 400,
+  "body": {
+    "error": {
+      "code": "InvalidParameter",
+      "message": "The parameter `content[1].image_url.url` specified in the request is not valid: resource download failed. Request id: req-000",
+      "param": "content[1].image_url.url",
+      "type": "BadRequest"
+    }
+  }
+}

@@ -13,9 +13,23 @@ and its verification status. Submit, get a taskId at once, and let the executor 
 
 | Capability id | What | Scenarios | Status |
 |---|---|---|---|
-| `image.seedream-5-pro` | Volcengine Ark Seedream 5.0 pro (synchronous) | `generate` text/image-to-image, multi-image fusion · `layers` layer decomposition · `rgba` transparent output | 🧪 written from the official docs, not yet verified with a real call |
-| `video.seedance-2-5` | Volcengine Ark Seedance 2.5 (async jobs) | `text` · `first_frame` · `first_last_frame` · `reference` · `edit` · `extend` | 🧪 same |
-| `video.seedance-2-5-flash` | Volcengine Ark Seedance 2.5 flash | same, with lower reference limits and resolutions | 🧪 same |
+| `image.seedream-5-pro` | Volcengine Ark Seedream 5.0 pro (synchronous) | `generate` text/image-to-image, multi-image fusion · `layers` layer decomposition · `rgba` transparent output | ✅ live-verified (`stable`) |
+| `image.seedream-5-5` | Volcengine Ark Seedream 5.5 (synchronous, latest flagship) | `generate` text/image-to-image, 4K · `layers` layer decomposition with options · `rgba` transparent output | ✅ live-verified (`stable`) |
+| `video.seedance-2-5` | Volcengine Ark Seedance 2.5 (async jobs) | `text` · `first_frame` · `first_last_frame` · `reference` · `edit` · `extend` | ✅ live-verified (`stable`) |
+| `video.seedance-2-5-flash` | Volcengine Ark Seedance 2.5 flash (async jobs) | same, with lower reference limits and resolutions | ✅ live-verified (`stable`) |
+| `image.gpt-image-2-6-sunburst` | OpenAI GPT Image 2.6 Sunburst (synchronous, high precision) | `generate` text-to-image · `edit` JSON image/mask editing | ✅ live-verified (`stable`) |
+| `image.gpt-image-2-6-flare` | OpenAI GPT Image 2.6 Flare (synchronous, fast) | `generate` text-to-image · `edit` JSON image/mask editing | ✅ live-verified (`stable`) |
+| `image.gemini-3-pro-image` | Google Gemini 3 Pro Image (synchronous, supports compatible proxies via `BASE_URL`) | single schema (`contents` for text/image-to-image) | ✅ live-verified (`stable`) |
+| `image.gemini-3-1-flash-image` | Google Gemini 3.1 Flash Image (synchronous, supports compatible proxies via `BASE_URL`) | same, with 512–4K and ultrawide/ultratall ratios | ✅ live-verified (`stable`) |
+| `image.qwen-image-3-pro` | Alibaba DashScope Qwen Image 3.0 Pro (synchronous) | single schema (`messages` for text/image-to-image) | ✅ live-verified (`stable`) |
+| `image.wan-2-7-image-pro` | Alibaba DashScope Wan 2.7 Image Pro (synchronous) | single schema (`messages` with `1K`/`2K`/`4K` and `thinking_mode`) | ✅ live-verified (`stable`) |
+| `video.wan-2-7-t2v` | Alibaba DashScope Wan 2.7 Text-to-Video (async jobs) | single schema (720P/1080P, `ratio`, 2–15s, optional audio) | ✅ live-verified (`stable`) |
+| `video.wan-2-7-i2v` | Alibaba DashScope Wan 2.7 Image-to-Video (async jobs) | `first_frame` · `first_last_frame` (optional driving audio, 720P/1080P, 2–15s) | ✅ live-verified (`stable`) |
+| `video.kling-v3` | Kling V3 Video Generation (async jobs, HS256 JWT) | `text` text-to-video · `image` image/first-last-frame video (3–15s) | ✅ live-verified (`stable`) |
+| `video.minimax-h3` | MiniMax H3 / Hailuo 3 Video Generation (async jobs, v2 API) | `text` · `first_frame` · `first_last_frame` · `reference` (480P/768P/2K, 4–15s) | ✅ live-verified (`stable`) |
+| `audio.elevenlabs-v4` | ElevenLabs V4 Text-to-Speech (sync JSON + timestamps) | single schema (Base64 audio + character-level alignment) | ✅ live-verified (`stable`) |
+| `model3d.tripo-v3-5` | Tripo3D v3.5 3D Generation (async jobs with progress) | `text` text-to-model · `image` image-to-model (PBR GLB) | ✅ live-verified (`stable`) |
+| `audio.suno-v6` | Suno V6 Music Generation (async jobs via SunoAPI.org) | `simple` prompt mode · `custom` style/title/lyrics mode | ✅ live-verified (`stable`) |
 
 Fields, rules and error catalogs are in each directory's generated `CAPABILITY.md`. 🧪 means `status: experimental`; it becomes `stable` with a `verified` record after real calls pass.
 

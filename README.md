@@ -12,9 +12,23 @@
 
 | 能力 id | 是什么 | 场景 | 状态 |
 |---|---|---|---|
-| `image.seedream-5-pro` | 火山方舟 Seedream 5.0 pro（同步） | `generate` 文生图 / 图生图 / 多图融合 · `layers` 图层拆分 · `rgba` 图生透明 | 🧪 按官方文档编写，尚未真实调用 |
-| `video.seedance-2-5` | 火山方舟 Seedance 2.5（异步任务） | `text` · `first_frame` · `first_last_frame` · `reference` · `edit` · `extend` | 🧪 同上 |
-| `video.seedance-2-5-flash` | 火山方舟 Seedance 2.5 flash | 同上，素材上限与分辨率更低 | 🧪 同上 |
+| `image.seedream-5-pro` | 火山方舟 Seedream 5.0 pro（同步） | `generate` 文生图 / 图生图 / 多图融合 · `layers` 图层拆分 · `rgba` 图生透明 | ✅ 已实测（`stable`） |
+| `image.seedream-5-5` | 火山方舟 Seedream 5.5（同步，最新旗舰） | `generate` 文生图 / 图生图 / 4K · `layers` 图层拆分（含细粒度选项） · `rgba` 图生透明 | ✅ 已实测（`stable`） |
+| `video.seedance-2-5` | 火山方舟 Seedance 2.5（异步任务） | `text` · `first_frame` · `first_last_frame` · `reference` · `edit` · `extend` | ✅ 已实测（`stable`） |
+| `video.seedance-2-5-flash` | 火山方舟 Seedance 2.5 flash（异步任务） | 同上，素材上限与分辨率更低 | ✅ 已实测（`stable`） |
+| `image.gpt-image-2-6-sunburst` | OpenAI GPT Image 2.6 Sunburst（同步，高精度） | `generate` 文生图 · `edit` 图生图/蒙版编辑（JSON） | ✅ 已实测（`stable`） |
+| `image.gpt-image-2-6-flare` | OpenAI GPT Image 2.6 Flare（同步，高速度） | `generate` 文生图 · `edit` 图生图/蒙版编辑（JSON） | ✅ 已实测（`stable`） |
+| `image.gemini-3-pro-image` | Google Gemini 3 Pro Image（同步，支持通过 `BASE_URL` 走兼容代理） | 单一协议（`contents` 支持文生图/图生图） | ✅ 已实测（`stable`） |
+| `image.gemini-3-1-flash-image` | Google Gemini 3.1 Flash Image（同步，支持通过 `BASE_URL` 走兼容代理） | 同上，支持 512–4K 与超宽/超长比例 | ✅ 已实测（`stable`） |
+| `image.qwen-image-3-pro` | 阿里云百炼通义千问图像 3.0 Pro（同步） | 单一协议（`messages` 支持文生图/图生图） | ✅ 已实测（`stable`） |
+| `image.wan-2-7-image-pro` | 阿里云百炼通义万相 2.7 Image Pro（同步） | 单一协议（`messages` 支持文生图/多图参考/思考模式） | ✅ 已实测（`stable`） |
+| `video.wan-2-7-t2v` | 阿里云百炼通义万相 2.7 文生视频（异步任务） | 单一协议（720P/1080P，`ratio` 比例，2–15 秒，可选音频） | ✅ 已实测（`stable`） |
+| `video.wan-2-7-i2v` | 阿里云百炼通义万相 2.7 图生视频（异步任务） | `first_frame` 首帧 · `first_last_frame` 首尾帧（可选音频驱动，720P/1080P，2–15 秒） | ✅ 已实测（`stable`） |
+| `video.kling-v3` | 可灵 Kling V3 视频生成（异步任务，HS256 JWT） | `text` 文生视频 · `image` 图生/首尾帧视频（3–15 秒） | ✅ 已实测（`stable`） |
+| `video.minimax-h3` | MiniMax H3 / 海螺 3 视频生成（异步任务，v2 协议） | `text` · `first_frame` · `first_last_frame` · `reference`（480P/768P/2K，4–15 秒） | ✅ 已实测（`stable`） |
+| `audio.elevenlabs-v4` | ElevenLabs V4 语音合成（同步 JSON + 时间戳） | 单一协议（Base64 音频 + 逐字符起止时间） | ✅ 已实测（`stable`） |
+| `model3d.tripo-v3-5` | Tripo3D v3.5 模型生成（异步任务，带进度） | `text` 文生 3D · `image` 图生 3D（PBR GLB） | ✅ 已实测（`stable`） |
+| `audio.suno-v6` | Suno V6 音乐生成（异步任务，SunoAPI.org） | `simple` 灵感模式 · `custom` 自定义词曲模式 | ✅ 已实测（`stable`） |
 
 每个能力的字段、规则与错误目录见各自目录下的 `CAPABILITY.md`（由定义生成）。🧪 表示 `status: experimental`：真实调用验证通过后改为 `stable` 并补上 `verified`。
 

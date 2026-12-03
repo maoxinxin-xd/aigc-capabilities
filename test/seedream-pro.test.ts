@@ -4,6 +4,7 @@
  * 经 Cindy LLM 网关的旧版（带真实调用固件）在 test/seedream-gateway.test.ts。
  */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { afterEach, describe, it } from "node:test";
 import { createExecutor, Executor, MemoryStore, type ExecutorOptions, type Task } from "@miragari/async-exec";
 import { ARK_BASE_URL, IMAGES_PATH, SEEDREAM_5_PRO_MODEL, seedream5Pro } from "../capabilities/image.seedream-5-pro/capability.js";
@@ -79,8 +80,8 @@ describe("Seedream 5.0 pro（直连）：定义", () => {
     assert.deepEqual(r.config, ["BASE_URL"]);
     assert.deepEqual(r.scenarios, ["generate", "layers", "rgba"]);
     assert.equal(seedream5Pro.config!.BASE_URL!.default, ARK_BASE_URL);
-    assert.equal(seedream5Pro.status, "experimental");
-    assert.equal(seedream5Pro.verified, undefined, "还没有真实调用，不能标 verified");
+    assert.equal(seedream5Pro.status, "stable");
+    assert.equal(seedream5Pro.verified?.date, "2026-12-03");
   });
 });
 
@@ -245,5 +246,29 @@ describe("Seedream 5.0 pro（直连）：官方错误码 → 错误目录", () =
     const t = await run("generate", { prompt: "x" });
     assert.equal(t.status, "unknown");
     assert.equal(calls.length, 1);
+  });
+
+  it("真实脱敏固件回放：text2image / rgba / layers / error-invalid-image", async () => {
+    const load = (name: string) => JSON.parse(readFileSync(new URL(`../capabilities/image.seedream-5-pro/fixtures/${name}`, import.meta.url), "utf8"));
+    reply = () => json(200, load("text2image.json"));
+    let t = await run("generate", { prompt: "x", size: "1K" });
+    assert.equal(t.status, "succeeded");
+    assert.equal((t.result as any).data[0].size, "1248x832");
+
+    reply = () => json(200, load("rgba.json"));
+    t = await run("rgba", { prompt: "x", image: url(), size: "1K" });
+    assert.equal(t.status, "succeeded");
+    assert.equal((t.result as any).data[0].background, "transparent");
+
+    reply = () => json(200, load("layers.json"));
+    t = await run("layers", { image: url(), size: "auto" });
+    assert.equal(t.status, "succeeded");
+    assert.equal((t.result as any).data.length, 4);
+
+    const errFix = load("error-invalid-image.json");
+    reply = () => json(errFix.status, errFix.body);
+    t = await run("generate", { prompt: "x", image: "https://invalid.invalid/none.png" });
+    assert.equal(t.status, "failed");
+    assert.equal(t.error!.rule, "invalid-image");
   });
 });

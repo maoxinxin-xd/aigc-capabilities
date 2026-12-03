@@ -3,6 +3,7 @@
  * 上游用本地模拟；响应体取自官方文档示例（查询任务 API，2026-12-01），尚未做真实调用。
  */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { afterEach, describe, it } from "node:test";
 import { createExecutor, Executor, MemoryStore, type CapabilityDef, type Task } from "@miragari/async-exec";
 import { ARK_BASE_URL, SEEDANCE_2_5, SEEDANCE_2_5_FLASH, seedance25, TASKS_PATH } from "../capabilities/_shared/seedance-2-5.js";
@@ -270,5 +271,22 @@ describe("Seedance 2.5：轮询、结果、失败、取消", () => {
     assert.equal(t!.status, "cancelled");
     const del = calls.find((c) => c.method === "DELETE");
     assert.equal(del!.url, `${ARK_BASE_URL}${TASKS_PATH}/cgt-test-1`);
+  });
+
+  it("真实脱敏固件回放：2.5 / 2.5 flash 轮询成功与不可下载参考图错误", async () => {
+    const load = (p: string) => JSON.parse(readFileSync(new URL(`../capabilities/${p}`, import.meta.url), "utf8"));
+    for (const [def, dir] of [[std, "video.seedance-2-5"], [flash, "video.seedance-2-5-flash"]] as const) {
+      const fix = load(`${dir}/fixtures/poll-succeeded.json`);
+      pollReplies = [() => json(200, fix)];
+      const t = await run(def, `${def.id}#text`, { content: [text()], resolution: "480p", ratio: "16:9", duration: 4 });
+      assert.equal(t.status, "succeeded", JSON.stringify(t.error));
+      assert.equal((t.result as any).video_url, fix.content.video_url);
+      assert.equal((t.result as any).usage.completion_tokens, 38830);
+    }
+    const errFix = load("video.seedance-2-5/fixtures/error-invalid-image.json");
+    submitReply = () => json(errFix.status, errFix.body);
+    const t = await run(std, "video.seedance-2-5#first_frame", { content: [text(), img("first_frame")] });
+    assert.equal(t.status, "failed");
+    assert.equal(t.error!.rule, "invalid-media");
   });
 });

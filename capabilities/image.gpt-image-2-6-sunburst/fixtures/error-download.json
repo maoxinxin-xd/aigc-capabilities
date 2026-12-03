@@ -1,0 +1,11 @@
+{
+  "status": 400,
+  "body": {
+    "error": {
+      "message": "Failed to download file.",
+      "type": "invalid_request_error",
+      "param": "url",
+      "code": "invalid_value"
+    }
+  }
+}

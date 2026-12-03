@@ -63,9 +63,21 @@ export const seedream5Pro = defineCapability({
   $schema: CAPABILITY_SCHEMA_URL,
   schemaVersion: 1,
   id: CAPABILITY_ID,
-  version: "1",
-  status: "experimental",
+  version: "2",
+  status: "stable",
   tags: ["image", "seedream", "volcengine"],
+  verified: {
+    date: "2026-12-03",
+    notes:
+      "直连火山方舟实测通过：generate 文生图（1K png，约 9s）、图生图（1K jpeg，约 51s）、rgba 图生透明（1K png/transparent，约 64s）、layers 图层拆分（size=auto，底图 + 3 透明图层，约 37s）；零费用探测确认 sequential_image_generation 被上游 400 拒绝、不可下载参考图返回 InvalidParameter + Error while downloading。未实测：多图融合（2–10 张）、宽x高像素写法、response_format=b64_json、watermark=true。",
+    evidence: [
+      "capabilities/image.seedream-5-pro/fixtures/text2image.json",
+      "capabilities/image.seedream-5-pro/fixtures/rgba.json",
+      "capabilities/image.seedream-5-pro/fixtures/layers.json",
+      "capabilities/image.seedream-5-pro/fixtures/error-invalid-image.json",
+      TEST,
+    ],
+  },
   description:
     "Seedream 5.0 pro（火山方舟，直连官方接口）：文生图、图生图、多图（最多 10 张）融合、图层拆分（1 张底图 + 最多 16 个透明图层）、图生透明 RGBA。" +
     "交互编辑（在图上标注，或在 prompt 里用坐标 / 框选描述位置）不需要额外字段。同步返回；图片链接 24 小时有效，请及时转存。",
@@ -239,7 +251,7 @@ export const seedream5Pro = defineCapability({
   errors: [
     { id: "real-person", match: { contains: "PrivacyInformation" }, hint: "输入图片可能包含真人，平台不接受。换一张不含真人的图后再试。", nextAction: "fix_input" },
     { id: "sensitive-content", match: { regex: "SensitiveContentDetected|RiskDetection" }, hint: "输入或生成的内容未通过内容安全审核（错误码里的 Input / Output 指出是输入还是输出）。修改提示词或参考图后再试。", nextAction: "fix_input" },
-    { id: "invalid-image", match: { contains: "InvalidImageURL" }, hint: "参考图无法读取：URL 为空、无法访问，或 Base64 格式不对（应为 data:image/<小写格式>;base64,…）。", nextAction: "fix_input" },
+    { id: "invalid-image", match: { regex: "InvalidImageURL|Error while downloading|resource download failed" }, hint: "参考图无法读取：URL 为空、无法访问，或 Base64 格式不对（应为 data:image/<小写格式>;base64,…）。", nextAction: "fix_input" },
     { id: "model-not-open", match: { contains: "ModelNotOpen" }, hint: "当前账号还没开通 Seedream 5.0 pro：到方舟控制台的开通管理里开通后再试。", nextAction: "ask_user", retryable: false },
     { id: "model-not-found", match: { contains: "InvalidEndpointOrModel" }, hint: "模型不存在或当前账号无权访问：检查 ARK_API_KEY 所属账号与地域，以及 BASE_URL 是否指向正确的地域。", nextAction: "ask_user", retryable: false },
     { id: "account-overdue", match: { contains: "AccountOverdueError" }, hint: "账号欠费，到火山引擎费用中心充值后再试。", nextAction: "ask_user", retryable: false },

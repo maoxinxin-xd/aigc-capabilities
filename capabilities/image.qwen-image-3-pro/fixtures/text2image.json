@@ -1,0 +1,28 @@
+{
+  "output": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "content": [
+            {
+              "image": "https://cdn.example.com/output_0.png",
+              "type": "image"
+            }
+          ],
+          "role": "assistant"
+        }
+      }
+    ],
+    "rewrite_status": "not_use"
+  },
+  "usage": {
+    "input_image_count": 0,
+    "input_image_type": "qima_input_1k",
+    "output_height": 1024,
+    "output_image_count": 1,
+    "output_image_type": "qima_output_1k",
+    "output_width": 1024
+  },
+  "request_id": "00000000-0000-0000-0000-000000000000"
+}

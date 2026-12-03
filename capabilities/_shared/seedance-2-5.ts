@@ -36,6 +36,7 @@ export interface SeedanceVariant {
   maxAudios: number;
   /** 测试文件（作为 sdk 规则的证据） */
   testFile: string;
+  verified?: { date: string; notes: string; evidence: string[] };
 }
 
 export const SEEDANCE_2_5: SeedanceVariant = {
@@ -47,6 +48,16 @@ export const SEEDANCE_2_5: SeedanceVariant = {
   maxVideos: 10,
   maxAudios: 10,
   testFile: "test/seedance.test.ts",
+  verified: {
+    date: "2026-12-03",
+    notes:
+      "直连火山方舟实测通过：text 场景（480p、16:9、4s、generate_audio=false，约 190s 完成，completion_tokens=38830），轮询返回字段与 completion.result 映射完全一致；零费用探测确认不可下载参考图返回 InvalidParameter + resource download failed。未实测：first_frame / first_last_frame / reference / edit / extend、generate_audio=true、720p/1080p/4k、mov 输出、return_last_frame、cancel。",
+    evidence: [
+      "capabilities/video.seedance-2-5/fixtures/poll-succeeded.json",
+      "capabilities/video.seedance-2-5/fixtures/error-invalid-image.json",
+      "test/seedance.test.ts",
+    ],
+  },
 };
 
 export const SEEDANCE_2_5_FLASH: SeedanceVariant = {
@@ -58,6 +69,15 @@ export const SEEDANCE_2_5_FLASH: SeedanceVariant = {
   maxVideos: 5,
   maxAudios: 5,
   testFile: "test/seedance.test.ts",
+  verified: {
+    date: "2026-12-03",
+    notes:
+      "直连火山方舟实测通过：text 场景（480p、16:9、4s、generate_audio=false，约 28s 完成，completion_tokens=38830），轮询返回字段与 completion.result 映射完全一致；零费用探测确认 resolution=4k 被上游 400 拒绝。未实测：first_frame / first_last_frame / reference / edit / extend、generate_audio=true、720p、mov 输出、return_last_frame、cancel。",
+    evidence: [
+      "capabilities/video.seedance-2-5-flash/fixtures/poll-succeeded.json",
+      "test/seedance.test.ts",
+    ],
+  },
 };
 
 // ───────────── content 数组的元素形状（每种形状显式 additionalProperties:false：严格化不会深入 anyOf） ─────────────
@@ -152,9 +172,10 @@ export function seedance25(v: SeedanceVariant): CapabilityDef {
     $schema: CAPABILITY_SCHEMA_URL,
     schemaVersion: 1,
     id: v.id,
-    version: "1",
-    status: "experimental",
+    version: "2",
+    status: v.verified ? "stable" : "experimental",
     tags: ["video", "seedance", "volcengine"],
+    ...(v.verified ? { verified: v.verified } : {}),
     description:
       `${v.title}（火山方舟，直连官方接口）：文生视频、首帧 / 首尾帧生视频、全模态参考生视频（图片 ${v.maxImages} 张 / 视频 ${v.maxVideos} 个 / 音频 ${v.maxAudios} 段）、视频编辑与延长。` +
       `输出 ${v.resolutions.join(" / ")}，4–30 秒，可带同步音频。异步任务，通常数分钟完成；按 token 计费（有最低用量）。视频链接 24 小时有效、最多下载 100 次。`,
@@ -427,6 +448,7 @@ export function seedance25(v: SeedanceVariant): CapabilityDef {
     ],
 
     errors: [
+      { id: "invalid-media", match: { regex: "resource download failed|Error while downloading" }, hint: "参考图片、视频或音频无法下载：检查 URL 是否公网可访问、是否过期，或格式是否符合要求。", nextAction: "fix_input" },
       { id: "real-person", match: { contains: "PrivacyInformation" }, hint: "参考图或视频里可能有真人人脸，平台不接受。换成本账号 30 天内由 Seedance 生成的人像视频、预置虚拟人像（asset://），或已授权的真人素材。", nextAction: "fix_input" },
       { id: "sensitive-content", match: { contains: "SensitiveContentDetected" }, hint: "输入或生成内容未通过内容安全审核（错误码里的 Input/Output 指出是输入还是输出）。修改提示词或素材后重试。", nextAction: "fix_input" },
       { id: "task-type-constraint", match: { contains: "TaskTypeConstraint" }, hint: "参数与模型判定的任务类型不兼容：首帧 / 首尾帧、编辑、延长只支持 ratio=adaptive，编辑还要求 duration=-1、待编辑视频 4–30 秒。按报错里的 Issues 修改。", nextAction: "fix_input" },

@@ -1,0 +1,25 @@
+{
+  "id": "cgt-20261203000000-xxxxx",
+  "model": "doubao-seedance-2-5-260628",
+  "status": "succeeded",
+  "content": {
+    "video_url": "https://cdn.example.com/seedance-2-5.mp4"
+  },
+  "usage": {
+    "completion_tokens": 38830,
+    "total_tokens": 38830
+  },
+  "created_at": 1796271166,
+  "updated_at": 1796271356,
+  "seed": 12787,
+  "resolution": "480p",
+  "ratio": "16:9",
+  "duration": 4,
+  "framespersecond": 24,
+  "service_tier": "default",
+  "execution_expires_after": 172800,
+  "generate_audio": false,
+  "draft": false,
+  "priority": 0,
+  "output_format": "mp4"
+}
