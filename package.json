@@ -1,6 +1,6 @@
 {
   "name": "@miragari/aigc-capabilities",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "AIGC 能力定义（直连各家官方接口：火山方舟、OpenAI、Google Gemini、阿里云百炼、可灵、MiniMax、ElevenLabs、Tripo3D、Suno），配合 @miragari/async-exec 使用。AIGC capability definitions for @miragari/async-exec, calling each vendor's official API directly.",
   "license": "MIT",
   "type": "module",
