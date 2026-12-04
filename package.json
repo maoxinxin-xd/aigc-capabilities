@@ -75,10 +75,10 @@
     "prepublishOnly": "npm run typecheck && npm run capabilities:check && npm run validate && npm test && npm run build"
   },
   "peerDependencies": {
-    "@miragari/async-exec": "^0.3.0"
+    "@miragari/async-exec": ">=0.3.0 <1.0.0"
   },
   "devDependencies": {
-    "@miragari/async-exec": "^0.3.0",
+    "@miragari/async-exec": "^0.4.0",
     "@types/node": "^22.10.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"

@@ -2,6 +2,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)（0.x 阶段次版本号可能包含不兼容变更）。
 
+## [0.2.1] — 2026-12-04
+
+### 改进 / Changed
+
+- 放宽 `peerDependencies` 中 `@miragari/async-exec` 版本范围至 `>=0.3.0 <1.0.0`，无缝兼容 `@miragari/async-exec@0.4.0`（含 `ArtifactHooks` 插件管道与原生 `unknown` 轮询终态），避免与 0.4.x 混装时出现 peer 冲突。
+
 ## 0.2.0 — 2026-12-03
 
 ### 已实测并升级为 stable / Verified & Promoted to stable
