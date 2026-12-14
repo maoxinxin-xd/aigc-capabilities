@@ -10,6 +10,7 @@
  *   - generate：文生图，POST /images/generations
  *   - edit：    图生图 / 局部编辑，POST /images/edits（JSON body，使用 images[].image_url，可选 mask.image_url）
  */
+import { imageOutput } from "./media-output.js";
 import { CAPABILITY_SCHEMA_URL, defineCapability, type CapabilityDef, type JsonSchema } from "@miragari/async-exec/core";
 import { BASE_URL_PATTERN } from "./ark.js";
 
@@ -86,7 +87,7 @@ export function openaiImage26(v: OpenAIImageVariant): CapabilityDef {
     $schema: CAPABILITY_SCHEMA_URL,
     schemaVersion: 1,
     id: v.id,
-    version: "1",
+    version: "3",
     status: v.verified ? "stable" : "experimental",
     tags: ["image", "openai", "gpt-image"],
     ...(v.verified ? { verified: v.verified } : {}),
@@ -216,42 +217,7 @@ export function openaiImage26(v: OpenAIImageVariant): CapabilityDef {
       },
     },
 
-    output: {
-      type: "object",
-      required: ["data"],
-      properties: {
-        created: { type: "integer", description: "创建时间，Unix 秒。" },
-        background: { type: "string", enum: ["opaque", "transparent"] },
-        output_format: { type: "string", enum: ["png", "jpeg", "webp"] },
-        quality: { type: "string", enum: ["low", "medium", "high"] },
-        size: { type: "string", description: "实际输出尺寸，如 1024x1024。" },
-        safety_identifier: { type: ["string", "null"], description: "未传时上游返回 null。" },
-        data: {
-          type: "array",
-          minItems: 1,
-          items: {
-            type: "object",
-            required: ["b64_json"],
-            properties: {
-              b64_json: { type: "string", description: "生成图片的 Base64 编码。" },
-              generation_id: { type: "string", description: "OpenAI 生成记录 ID。" },
-            },
-          },
-        },
-        usage: {
-          type: "object",
-          description: "token 用量明细（计费依据）。",
-          properties: {
-            input_tokens: { type: "integer" },
-            output_tokens: { type: "integer" },
-            total_tokens: { type: "integer" },
-            input_tokens_details: { type: "object", additionalProperties: true },
-            output_tokens_details: { type: "object", additionalProperties: true },
-          },
-          additionalProperties: true,
-        },
-      },
-    },
+    output: imageOutput,
 
     execution: {
       driver: "http",

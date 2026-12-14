@@ -1,3 +1,4 @@
+import { modelOutput } from "../_shared/media-output.js";
 import { CAPABILITY_SCHEMA_URL, defineCapability } from "@miragari/async-exec/core";
 import { BASE_URL_PATTERN } from "../_shared/ark.js";
 
@@ -20,7 +21,7 @@ export const tripoV35 = defineCapability({
   $schema: CAPABILITY_SCHEMA_URL,
   schemaVersion: 1,
   id: "model3d.tripo-v3-5",
-  version: "1",
+  version: "2",
   status: "stable",
   tags: ["model3d", "3d", "tripo3d"],
   verified: {
@@ -127,18 +128,7 @@ export const tripoV35 = defineCapability({
     },
   },
 
-  output: {
-    type: "object",
-    required: ["model_url"],
-    properties: {
-      model_url: { type: "string", description: "生成的 3D 模型（GLB）下载地址；链接约 5 分钟过期，请及时转存。" },
-      rendered_image_url: { type: "string", description: "3D 模型渲染预览图地址。" },
-      generated_image_url: { type: "string", description: "文生 3D 中间概念图地址（仅 text 场景有）。" },
-      credits_consumed: { type: "number", description: "本次消耗的积分数量。" },
-      cost_amount: { type: "string", description: "折算金额字符串。" },
-      currency: { type: "string", description: "计费币种（如 CNY / USD）。" },
-    },
-  },
+  output: modelOutput,
 
   execution: {
     driver: "http",

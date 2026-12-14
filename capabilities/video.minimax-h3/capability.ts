@@ -1,3 +1,4 @@
+import { videoOutput } from "../_shared/media-output.js";
 import { CAPABILITY_SCHEMA_URL, defineCapability, type CheckDef, type JsonSchema } from "@miragari/async-exec/core";
 import { BASE_URL_PATTERN } from "../_shared/ark.js";
 
@@ -89,7 +90,7 @@ export const minimaxH3 = defineCapability({
   $schema: CAPABILITY_SCHEMA_URL,
   schemaVersion: 1,
   id: "video.minimax-h3",
-  version: "1",
+  version: "2",
   status: "stable",
   tags: ["video", "minimax", "hailuo", "h3"],
   verified: {
@@ -251,22 +252,7 @@ export const minimaxH3 = defineCapability({
     },
   },
 
-  output: {
-    type: "object",
-    required: ["video_url"],
-    properties: {
-      video_url: { type: "string", description: "生成视频 MP4 下载地址（限时有效，请及时转存）。" },
-      model: { type: "string" },
-      resolution: { type: "string" },
-      duration: { type: "number" },
-      ratio: { type: "string" },
-      usage: {
-        type: "object",
-        description: "用量明细（total_seconds / total_tokens / completion_tokens 等）。",
-        additionalProperties: true,
-      },
-    },
-  },
+  output: videoOutput,
 
   execution: {
     driver: "http",

@@ -2,7 +2,7 @@
 
 # audio.suno-v6
 
-版本 `1` · 状态 `stable` · 标签 `audio` `music` `suno`
+版本 `2` · 状态 `stable` · 标签 `audio` `music` `suno`
 
 Suno V6 音乐生成（SunoAPI.org 最新旗舰模型）：支持灵感模式（simple）与自定义词曲模式（custom），每次生成通常返回 2 首完整歌曲（含 MP3 链接、封面图与时长）。异步任务：提交后轮询 GET /generate/record-info?taskId={id}；音频链接有时效，请及时转存。
 

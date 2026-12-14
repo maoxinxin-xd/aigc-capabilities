@@ -2,7 +2,7 @@
 
 # video.minimax-h3
 
-版本 `1` · 状态 `stable` · 标签 `video` `minimax` `hailuo` `h3`
+版本 `2` · 状态 `stable` · 标签 `video` `minimax` `hailuo` `h3`
 
 MiniMax H3（海螺 3，官方 v2 接口直连）：新一代全模态音视频生成，支持文生视频、首帧 / 首尾帧与多模态参考（图片 ≤9、视频 ≤3、音频 ≤3），输出 480P / 768P / 2K、4–15 秒带原生立体声视频。异步任务，查询接口直接返回 MP4 下载链接与用量明细。
 

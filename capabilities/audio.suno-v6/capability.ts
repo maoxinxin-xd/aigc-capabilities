@@ -1,3 +1,4 @@
+import { musicOutput } from "../_shared/media-output.js";
 import { CAPABILITY_SCHEMA_URL, defineCapability } from "@miragari/async-exec/core";
 import { BASE_URL_PATTERN } from "../_shared/ark.js";
 
@@ -19,7 +20,7 @@ export const sunoV6 = defineCapability({
   $schema: CAPABILITY_SCHEMA_URL,
   schemaVersion: 1,
   id: "audio.suno-v6",
-  version: "1",
+  version: "2",
   status: "stable",
   tags: ["audio", "music", "suno"],
   verified: {
@@ -112,32 +113,7 @@ export const sunoV6 = defineCapability({
     },
   },
 
-  output: {
-    type: "object",
-    required: ["tracks"],
-    properties: {
-      tracks: {
-        type: "array",
-        minItems: 1,
-        description: "生成的歌曲列表（通常 2 首变体），映射自上游 data.response.sunoData。",
-        items: {
-          type: "object",
-          properties: {
-            id: { type: "string" },
-            title: { type: "string" },
-            tags: { type: "string" },
-            prompt: { type: "string" },
-            duration: { type: "number", description: "时长（秒）。" },
-            audio_url: { type: "string", description: "完整音频 MP3 链接。" },
-            stream_audio_url: { type: "string", description: "流式试听链接。" },
-            image_url: { type: "string", description: "封面图片链接。" },
-            model_name: { type: "string" },
-          },
-          additionalProperties: true,
-        },
-      },
-    },
-  },
+  output: musicOutput,
 
   execution: {
     driver: "http",

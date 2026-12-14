@@ -1,3 +1,4 @@
+import { videoOutput } from "../_shared/media-output.js";
 import { CAPABILITY_SCHEMA_URL, defineCapability, type JsonSchema } from "@miragari/async-exec/core";
 import { BASE_URL_PATTERN, DASHSCOPE_BASE_URL, DASHSCOPE_COMMON_ERRORS, DASHSCOPE_DOCS } from "../_shared/dashscope.js";
 import { DASHSCOPE_VIDEO_PATH } from "../video.wan-2-7-t2v/capability.js";
@@ -32,7 +33,7 @@ export const wan27I2v = defineCapability({
   $schema: CAPABILITY_SCHEMA_URL,
   schemaVersion: 1,
   id: "video.wan-2-7-i2v",
-  version: "1",
+  version: "2",
   status: "stable",
   tags: ["video", "wan", "dashscope", "aliyun"],
   verified: {
@@ -159,16 +160,7 @@ export const wan27I2v = defineCapability({
     },
   },
 
-  output: {
-    type: "object",
-    required: ["video_url"],
-    properties: {
-      video_url: { type: "string", description: "生成视频下载链接（24 小时有效，请及时转存）。" },
-      orig_prompt: { type: "string" },
-      actual_prompt: { type: "string" },
-      usage: { type: "object", additionalProperties: true },
-    },
-  },
+  output: videoOutput,
 
   execution: {
     driver: "http",

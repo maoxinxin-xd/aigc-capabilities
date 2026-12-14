@@ -2,7 +2,7 @@
 
 # image.wan-2-7-image-pro
 
-版本 `1` · 状态 `stable` · 标签 `image` `wan` `dashscope` `aliyun`
+版本 `2` · 状态 `stable` · 标签 `image` `wan` `dashscope` `aliyun`
 
 通义万相 2.7 Image Pro（阿里云百炼 DashScope 官方直连）：支持文生图、多图参考编辑与思考模式（thinking_mode），支持 1K/2K/4K 档位或 width*height 尺寸。同步返回图片下载链接（24 小时有效，请及时转存）。
 

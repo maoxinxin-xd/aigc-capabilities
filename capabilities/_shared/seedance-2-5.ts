@@ -11,6 +11,7 @@
  *   2.5 教程  https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5
  *   错误码    https://ark.volcengine.com/region:cn-beijing/docs/error-codes
  */
+import { videoOutput } from "./media-output.js";
 import { CAPABILITY_SCHEMA_URL, defineCapability, type CapabilityDef, type CheckDef, type JsonSchema } from "@miragari/async-exec/core";
 
 import { ARK_BASE_URL, ARK_ERRORS_DOC, BASE_URL_PATTERN } from "./ark.js";
@@ -172,7 +173,7 @@ export function seedance25(v: SeedanceVariant): CapabilityDef {
     $schema: CAPABILITY_SCHEMA_URL,
     schemaVersion: 1,
     id: v.id,
-    version: "2",
+    version: "3",
     status: v.verified ? "stable" : "experimental",
     tags: ["video", "seedance", "volcengine"],
     ...(v.verified ? { verified: v.verified } : {}),
@@ -320,27 +321,7 @@ export function seedance25(v: SeedanceVariant): CapabilityDef {
       },
     },
 
-    output: {
-      type: "object",
-      required: ["video_url"],
-      properties: {
-        video_url: { type: "string", description: "视频链接：24 小时有效，最多下载 100 次，请及时转存。" },
-        last_frame_url: { type: "string", description: "尾帧图链接（return_last_frame=true 时），24 小时有效。" },
-        duration: { type: "number", description: "视频时长（秒，按 帧数/24 向下取整）。" },
-        ratio: { type: "string" },
-        resolution: { type: "string" },
-        framespersecond: { type: "integer" },
-        generate_audio: { type: "boolean" },
-        output_format: { type: "string" },
-        model: { type: "string", description: "实际使用的模型版本。" },
-        usage: {
-          type: "object",
-          description: "用量：completion_tokens 即计费 token（低于最低用量时按最低用量返回）。",
-          properties: { completion_tokens: { type: "integer" }, total_tokens: { type: "integer" } },
-          additionalProperties: true,
-        },
-      },
-    },
+    output: videoOutput,
 
     execution: {
       driver: "http",

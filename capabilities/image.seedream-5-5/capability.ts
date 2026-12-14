@@ -1,3 +1,4 @@
+import { imageOutput } from "../_shared/media-output.js";
 import { CAPABILITY_SCHEMA_URL, defineCapability, type JsonSchema } from "@miragari/async-exec/core";
 import { ARK_BASE_URL, ARK_ERRORS_DOC, BASE_URL_PATTERN } from "../_shared/ark.js";
 import { IMAGES_PATH } from "../image.seedream-5-pro/capability.js";
@@ -25,7 +26,7 @@ export const seedream55 = defineCapability({
   $schema: CAPABILITY_SCHEMA_URL,
   schemaVersion: 1,
   id: "image.seedream-5-5",
-  version: "1",
+  version: "2",
   status: "stable",
   tags: ["image", "seedream", "volcengine"],
   verified: {
@@ -153,34 +154,7 @@ export const seedream55 = defineCapability({
     },
   },
 
-  output: {
-    type: "object",
-    required: ["data"],
-    properties: {
-      created: { type: "integer" },
-      model: { type: "string" },
-      safety_identifier: { type: "string" },
-      data: {
-        type: "array",
-        minItems: 1,
-        items: {
-          type: "object",
-          properties: {
-            url: { type: "string" },
-            b64_json: { type: "string" },
-            size: { type: "string" },
-            output_format: { type: "string", enum: ["png", "jpeg"] },
-            background: { type: "string", enum: ["transparent", "opaque"] },
-            z_index: { type: "integer" },
-            name: { type: "string" },
-            description: { type: "string" },
-            bounding_box: { type: "object", additionalProperties: true },
-          },
-        },
-      },
-      usage: { type: "object", additionalProperties: true },
-    },
-  },
+  output: imageOutput,
 
   execution: {
     driver: "http",

@@ -1,3 +1,4 @@
+import { dashScopeImageOutput } from "../_shared/media-output.js";
 import { CAPABILITY_SCHEMA_URL, defineCapability, type JsonSchema } from "@miragari/async-exec/core";
 import { BASE_URL_PATTERN, DASHSCOPE_BASE_URL, DASHSCOPE_COMMON_ERRORS, DASHSCOPE_DOCS } from "../_shared/dashscope.js";
 
@@ -45,7 +46,7 @@ export const qwenImage3Pro = defineCapability({
   $schema: CAPABILITY_SCHEMA_URL,
   schemaVersion: 1,
   id: "image.qwen-image-3-pro",
-  version: "1",
+  version: "2",
   status: "stable",
   tags: ["image", "qwen", "dashscope", "aliyun"],
   verified: {
@@ -119,60 +120,7 @@ export const qwenImage3Pro = defineCapability({
     },
   },
 
-  output: {
-    type: "object",
-    required: ["output"],
-    properties: {
-      request_id: { type: "string" },
-      output: {
-        type: "object",
-        required: ["choices"],
-        properties: {
-          choices: {
-            type: "array",
-            minItems: 1,
-            items: {
-              type: "object",
-              properties: {
-                finish_reason: { type: "string" },
-                message: {
-                  type: "object",
-                  properties: {
-                    role: { type: "string" },
-                    content: {
-                      type: "array",
-                      items: {
-                        type: "object",
-                        properties: {
-                          image: { type: "string", description: "生成图片下载链接（限时有效，请及时转存）。" },
-                          type: { type: "string" },
-                        },
-                        additionalProperties: true,
-                      },
-                    },
-                  },
-                },
-              },
-            },
-          },
-          rewrite_status: { type: "string" },
-        },
-        additionalProperties: true,
-      },
-      usage: {
-        type: "object",
-        properties: {
-          input_image_count: { type: "integer" },
-          output_image_count: { type: "integer" },
-          output_width: { type: "integer" },
-          output_height: { type: "integer" },
-          input_image_type: { type: "string" },
-          output_image_type: { type: "string" },
-        },
-        additionalProperties: true,
-      },
-    },
-  },
+  output: dashScopeImageOutput,
 
   execution: {
     driver: "http",

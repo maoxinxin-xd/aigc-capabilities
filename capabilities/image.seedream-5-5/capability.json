@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/maoxinxin-xd/async-exec/main/schema/capability.schema.json",
   "schemaVersion": 1,
   "id": "image.seedream-5-5",
-  "version": "1",
+  "version": "2",
   "status": "stable",
   "tags": [
     "image",
@@ -389,65 +389,43 @@
       "data"
     ],
     "properties": {
-      "created": {
-        "type": "integer"
-      },
-      "model": {
-        "type": "string"
-      },
-      "safety_identifier": {
-        "type": "string"
-      },
       "data": {
         "type": "array",
         "minItems": 1,
-        "items": {
-          "type": "object",
-          "properties": {
-            "url": {
-              "type": "string"
-            },
-            "b64_json": {
-              "type": "string"
-            },
-            "size": {
-              "type": "string"
-            },
-            "output_format": {
-              "type": "string",
-              "enum": [
-                "png",
-                "jpeg"
-              ]
-            },
-            "background": {
-              "type": "string",
-              "enum": [
-                "transparent",
-                "opaque"
-              ]
-            },
-            "z_index": {
-              "type": "integer"
-            },
-            "name": {
-              "type": "string"
-            },
-            "description": {
-              "type": "string"
-            },
-            "bounding_box": {
+        "description": "图片列表，至少一项包含 Base64 或下载地址。",
+        "contains": {
+          "anyOf": [
+            {
               "type": "object",
+              "required": [
+                "b64_json"
+              ],
+              "properties": {
+                "b64_json": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": true
+            },
+            {
+              "type": "object",
+              "required": [
+                "url"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
               "additionalProperties": true
             }
-          }
+          ]
         }
-      },
-      "usage": {
-        "type": "object",
-        "additionalProperties": true
       }
-    }
+    },
+    "additionalProperties": true
   },
   "policy": {
     "idempotent": false,

@@ -2,7 +2,7 @@
 
 # video.kling-v3
 
-版本 `1` · 状态 `stable` · 标签 `video` `kling` `kuaishou`
+版本 `2` · 状态 `stable` · 标签 `video` `kling` `kuaishou`
 
 可灵 Kling V3 视频生成（官方直连）：支持文生视频（text）与图生/首尾帧视频（image），时长 3–15 秒，支持 std/pro/master/4k 模式与原生声音（sound）。异步任务；鉴权使用由 AccessKey + SecretKey 按 HS256 签发的短期 JWT（KLING_TOKEN）。
 

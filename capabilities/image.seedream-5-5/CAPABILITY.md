@@ -2,7 +2,7 @@
 
 # image.seedream-5-5
 
-版本 `1` · 状态 `stable` · 标签 `image` `seedream` `volcengine`
+版本 `2` · 状态 `stable` · 标签 `image` `seedream` `volcengine`
 
 Seedream 5.5（火山方舟，直连官方接口，最新旗舰生图）：文生图、图生图/多图（≤10 张）融合、图层拆分（支持 5.5 专属 layer_decomposition_options 精细控制最大层数与文字识别）与图生透明 RGBA。同步返回；图片链接 24 小时有效，请及时转存。
 

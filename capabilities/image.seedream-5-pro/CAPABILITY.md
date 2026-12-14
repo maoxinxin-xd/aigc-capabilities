@@ -2,7 +2,7 @@
 
 # image.seedream-5-pro
 
-版本 `2` · 状态 `stable` · 标签 `image` `seedream` `volcengine`
+版本 `3` · 状态 `stable` · 标签 `image` `seedream` `volcengine`
 
 Seedream 5.0 pro（火山方舟，直连官方接口）：文生图、图生图、多图（最多 10 张）融合、图层拆分（1 张底图 + 最多 16 个透明图层）、图生透明 RGBA。交互编辑（在图上标注，或在 prompt 里用坐标 / 框选描述位置）不需要额外字段。同步返回；图片链接 24 小时有效，请及时转存。
 

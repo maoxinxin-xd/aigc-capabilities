@@ -2,7 +2,7 @@
 
 # video.seedance-2-5
 
-版本 `2` · 状态 `stable` · 标签 `video` `seedance` `volcengine`
+版本 `3` · 状态 `stable` · 标签 `video` `seedance` `volcengine`
 
 Seedance 2.5（火山方舟，直连官方接口）：文生视频、首帧 / 首尾帧生视频、全模态参考生视频（图片 30 张 / 视频 10 个 / 音频 10 段）、视频编辑与延长。输出 480p / 720p / 1080p / 4k，4–30 秒，可带同步音频。异步任务，通常数分钟完成；按 token 计费（有最低用量）。视频链接 24 小时有效、最多下载 100 次。
 

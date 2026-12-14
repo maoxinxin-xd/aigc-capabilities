@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/maoxinxin-xd/async-exec/main/schema/capability.schema.json",
   "schemaVersion": 1,
   "id": "image.gemini-3-1-flash-image",
-  "version": "1",
+  "version": "2",
   "status": "stable",
   "tags": [
     "image",
@@ -413,83 +413,10 @@
       "candidates": {
         "type": "array",
         "minItems": 1,
-        "description": "模型输出候选列表；生成的图片位于 candidates[].content.parts[].inlineData。",
-        "items": {
-          "type": "object",
-          "properties": {
-            "content": {
-              "type": "object",
-              "properties": {
-                "role": {
-                  "type": "string"
-                },
-                "parts": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "text": {
-                        "type": "string"
-                      },
-                      "thought": {
-                        "type": "boolean"
-                      },
-                      "thoughtSignature": {
-                        "type": "string"
-                      },
-                      "inlineData": {
-                        "type": "object",
-                        "properties": {
-                          "mimeType": {
-                            "type": "string"
-                          },
-                          "data": {
-                            "type": "string"
-                          }
-                        }
-                      }
-                    },
-                    "additionalProperties": true
-                  }
-                }
-              }
-            },
-            "finishReason": {
-              "type": "string"
-            }
-          },
-          "additionalProperties": true
-        }
-      },
-      "usageMetadata": {
-        "type": "object",
-        "description": "token 用量统计（计费依据）。",
-        "properties": {
-          "promptTokenCount": {
-            "type": "integer"
-          },
-          "candidatesTokenCount": {
-            "type": "integer"
-          },
-          "totalTokenCount": {
-            "type": "integer"
-          },
-          "thoughtsTokenCount": {
-            "type": "integer"
-          }
-        },
-        "additionalProperties": true
-      },
-      "modelVersion": {
-        "type": "string"
-      },
-      "createTime": {
-        "type": "string"
-      },
-      "responseId": {
-        "type": "string"
+        "description": "模型生成的候选内容，保留图像、文字和附加信息。"
       }
-    }
+    },
+    "additionalProperties": true
   },
   "policy": {
     "idempotent": false,

@@ -2,7 +2,7 @@
 
 # image.gemini-3-1-flash-image
 
-版本 `1` · 状态 `stable` · 标签 `image` `gemini` `google`
+版本 `2` · 状态 `stable` · 标签 `image` `gemini` `google`
 
 Gemini 3.1 Flash Image（Google Gemini API 标准协议，高速多模态生图与编辑，支持 512–4K 档位及超宽/超长比例）：基于 generateContent 接口完成文生图、图生图与多轮对话编辑。支持分辨率档位 512 / 1K / 2K / 4K，同步返回 candidates[].content.parts[].inlineData（Base64）。
 

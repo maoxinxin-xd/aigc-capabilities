@@ -2,7 +2,7 @@
 
 # model3d.tripo-v3-5
 
-版本 `1` · 状态 `stable` · 标签 `model3d` `3d` `tripo3d`
+版本 `2` · 状态 `stable` · 标签 `model3d` `3d` `tripo3d`
 
 Tripo3D v3.5（OpenAPI v3 官方直连）：支持文生 3D（text）与图生 3D（image），生成带 PBR 材质的 GLB 模型及渲染预览图。异步任务（带 0–100 进度）；模型下载链接通常 5 分钟内有效（服务端保留 7 天），请及时转存。
 

@@ -12,6 +12,7 @@
  *   - 经兼容代理调用时只需覆盖 config.BASE_URL（例如兼容 x-goog-api-key 的新加坡加速代理）；若使用 Vertex AI OAuth2，请另走独立通道。
  *   - 文生图与图生图/多图编辑走同一个端点与同一套参数约束，通过 contents[].parts 组合文本与图片，因此不强拆场景。
  */
+import { geminiOutput } from "./media-output.js";
 import { CAPABILITY_SCHEMA_URL, defineCapability, type CapabilityDef, type JsonSchema } from "@miragari/async-exec/core";
 import { BASE_URL_PATTERN } from "./ark.js";
 
@@ -147,7 +148,7 @@ export function geminiImage(v: GeminiImageVariant): CapabilityDef {
     $schema: CAPABILITY_SCHEMA_URL,
     schemaVersion: 1,
     id: v.id,
-    version: "1",
+    version: "2",
     status: v.verified ? "stable" : "experimental",
     tags: ["image", "gemini", "google"],
     ...(v.verified ? { verified: v.verified } : {}),
@@ -244,63 +245,7 @@ export function geminiImage(v: GeminiImageVariant): CapabilityDef {
       },
     },
 
-    output: {
-      type: "object",
-      required: ["candidates"],
-      properties: {
-        candidates: {
-          type: "array",
-          minItems: 1,
-          description: "模型输出候选列表；生成的图片位于 candidates[].content.parts[].inlineData。",
-          items: {
-            type: "object",
-            properties: {
-              content: {
-                type: "object",
-                properties: {
-                  role: { type: "string" },
-                  parts: {
-                    type: "array",
-                    items: {
-                      type: "object",
-                      properties: {
-                        text: { type: "string" },
-                        thought: { type: "boolean" },
-                        thoughtSignature: { type: "string" },
-                        inlineData: {
-                          type: "object",
-                          properties: {
-                            mimeType: { type: "string" },
-                            data: { type: "string" },
-                          },
-                        },
-                      },
-                      additionalProperties: true,
-                    },
-                  },
-                },
-              },
-              finishReason: { type: "string" },
-            },
-            additionalProperties: true,
-          },
-        },
-        usageMetadata: {
-          type: "object",
-          description: "token 用量统计（计费依据）。",
-          properties: {
-            promptTokenCount: { type: "integer" },
-            candidatesTokenCount: { type: "integer" },
-            totalTokenCount: { type: "integer" },
-            thoughtsTokenCount: { type: "integer" },
-          },
-          additionalProperties: true,
-        },
-        modelVersion: { type: "string" },
-        createTime: { type: "string" },
-        responseId: { type: "string" },
-      },
-    },
+    output: geminiOutput,
 
     execution: {
       driver: "http",

@@ -2,7 +2,7 @@
 
 # video.wan-2-7-i2v
 
-版本 `1` · 状态 `stable` · 标签 `video` `wan` `dashscope` `aliyun`
+版本 `2` · 状态 `stable` · 标签 `video` `wan` `dashscope` `aliyun`
 
 通义万相 2.7 图生视频（阿里云百炼 DashScope 官方直连）：通过 input.media 传入首帧（及可选尾帧、驱动音频）生成 720P/1080P、2–15 秒视频。异步任务（提交带 X-DashScope-Async: enable，轮询 GET /tasks/{id}）；视频链接 24 小时有效，请及时转存。
 

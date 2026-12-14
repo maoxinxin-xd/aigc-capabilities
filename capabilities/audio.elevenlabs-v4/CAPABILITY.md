@@ -2,7 +2,7 @@
 
 # audio.elevenlabs-v4
 
-版本 `1` · 状态 `stable` · 标签 `audio` `tts` `elevenlabs`
+版本 `2` · 状态 `stable` · 标签 `audio` `tts` `elevenlabs`
 
 ElevenLabs V4 语音合成（官方直连，支持 90+ 语言）：通过 /v1/text-to-speech/{voice_id}/with-timestamps 同步返回 Base64 音频（audio_base64）及逐字符起止时间戳，适合配音、口播与字幕/口型对齐。
 

@@ -2,7 +2,7 @@
 
 # image.gemini-3-pro-image
 
-版本 `1` · 状态 `stable` · 标签 `image` `gemini` `google`
+版本 `2` · 状态 `stable` · 标签 `image` `gemini` `google`
 
 Gemini 3 Pro Image（Google Gemini API 标准协议，旗舰推理生图与多图编辑，支持 1K/2K/4K 高清输出）：基于 generateContent 接口完成文生图、图生图与多轮对话编辑。支持分辨率档位 1K / 2K / 4K，同步返回 candidates[].content.parts[].inlineData（Base64）。
 

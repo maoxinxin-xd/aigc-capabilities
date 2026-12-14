@@ -1,3 +1,4 @@
+import { speechOutput } from "../_shared/media-output.js";
 import { CAPABILITY_SCHEMA_URL, defineCapability } from "@miragari/async-exec/core";
 import { BASE_URL_PATTERN } from "../_shared/ark.js";
 
@@ -29,21 +30,11 @@ const OUTPUT_FORMATS = [
   "ulaw_8000",
 ];
 
-const ALIGNMENT_SCHEMA = {
-  type: ["object", "null"] as ["object", "null"],
-  properties: {
-    characters: { type: "array", items: { type: "string" } },
-    character_start_times_seconds: { type: "array", items: { type: "number" } },
-    character_end_times_seconds: { type: "array", items: { type: "number" } },
-  },
-  additionalProperties: true,
-};
-
 export const elevenlabsV4 = defineCapability({
   $schema: CAPABILITY_SCHEMA_URL,
   schemaVersion: 1,
   id: "audio.elevenlabs-v4",
-  version: "1",
+  version: "2",
   status: "stable",
   tags: ["audio", "tts", "elevenlabs"],
   verified: {
@@ -119,16 +110,7 @@ export const elevenlabsV4 = defineCapability({
     },
   },
 
-  output: {
-    type: "object",
-    required: ["audio_base64"],
-    properties: {
-      audio_base64: { type: "string", description: "合成音频的 Base64 编码（默认 MP3 44.1kHz 128kbps）。" },
-      alignment: ALIGNMENT_SCHEMA,
-      normalized_alignment: ALIGNMENT_SCHEMA,
-      quality_check: { type: ["object", "null"], additionalProperties: true },
-    },
-  },
+  output: speechOutput,
 
   execution: {
     driver: "http",

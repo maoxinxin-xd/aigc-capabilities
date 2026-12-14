@@ -1,3 +1,4 @@
+import { klingOutput } from "../_shared/media-output.js";
 import { CAPABILITY_SCHEMA_URL, defineCapability } from "@miragari/async-exec/core";
 import { BASE_URL_PATTERN } from "../_shared/ark.js";
 
@@ -21,7 +22,7 @@ export const klingV3 = defineCapability({
   $schema: CAPABILITY_SCHEMA_URL,
   schemaVersion: 1,
   id: "video.kling-v3",
-  version: "1",
+  version: "2",
   status: "stable",
   tags: ["video", "kling", "kuaishou"],
   verified: {
@@ -145,33 +146,7 @@ export const klingV3 = defineCapability({
     },
   },
 
-  output: {
-    type: "object",
-    required: ["videos"],
-    properties: {
-      videos: {
-        type: "array",
-        minItems: 1,
-        description: "生成的视频列表（通常 1 条）；链接有时效，请及时转存。",
-        items: {
-          type: "object",
-          required: ["url"],
-          properties: {
-            id: { type: "string" },
-            url: { type: "string", description: "MP4 下载地址。" },
-            duration: { type: "string", description: "实际视频时长（秒）。" },
-          },
-          additionalProperties: true,
-        },
-      },
-      final_unit_deduction: { type: "string", description: "实际扣减的资源包点数。" },
-      final_balance_deduction: {
-        type: "object",
-        description: "实际扣减余额明细（如 quota / list_price）。",
-        additionalProperties: true,
-      },
-    },
-  },
+  output: klingOutput,
 
   execution: {
     driver: "http",

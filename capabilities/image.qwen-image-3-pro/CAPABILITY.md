@@ -2,7 +2,7 @@
 
 # image.qwen-image-3-pro
 
-版本 `1` · 状态 `stable` · 标签 `image` `qwen` `dashscope` `aliyun`
+版本 `2` · 状态 `stable` · 标签 `image` `qwen` `dashscope` `aliyun`
 
 通义千问图像 3.0 Pro（阿里云百炼 DashScope 官方直连）：文生图与图像编辑（通过 messages[].content 组合参考图与指令）。同步返回图片下载链接（24 小时有效，请及时转存）。
 

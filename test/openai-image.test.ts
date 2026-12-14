@@ -105,6 +105,35 @@ describe("OpenAI GPT Image 2.6：场景边界与参数校验", () => {
   });
 });
 
+describe("OpenAI GPT Image 2.6：请求档位与响应元数据分开校验", () => {
+  for (const def of [gptImage26Flare, gptImage26Sunburst]) {
+    it(`${def.id}：缺省质量出图和编辑保留上游档位，附带字段变化不丢图`, async () => {
+      for (const quality of ["xhigh", "max", "future-tier", null, 1]) {
+        const scenario = quality === "max" ? "edit" : "generate";
+        const response = { quality, usage: "new", background: null, data: [null, { b64_json: "YWJj", generation_id: 1 }] };
+        reply = () => json(200, response);
+        const input = scenario === "edit" ? { prompt: "x", images: [{ image_url: "https://example.com/a.png" }] } : { prompt: "x" };
+        const t = await run(def, scenario, input);
+        assert.equal(t.status, "succeeded", JSON.stringify(t.error));
+        assert.deepEqual(t.result, response);
+        assert.ok(!("quality" in calls.at(-1)!.body));
+      }
+      assert.equal(calls.length, 5);
+    });
+
+    it(`${def.id}：请求仍拒绝未知档位，没有图片仍报错`, async () => {
+      await rejected(def, "generate", { prompt: "x", quality: "future-tier" }, /quality/);
+      for (const response of [{ quality: "max", data: [] }, { quality: "xhigh", data: [{}] }, { error: { message: "no result" } }]) {
+        reply = () => json(200, response);
+        const t = await run(def, "generate", { prompt: "x", quality: "auto" });
+        assert.equal(t.error?.code, "RESULT_INVALID");
+        assert.equal(t.status, "failed");
+      }
+      assert.equal(calls.length, 3);
+    });
+  }
+});
+
 describe("OpenAI GPT Image 2.6：真实固件回放与错误目录", () => {
   it("sunburst / flare 真实脱敏固件均能通过 output 校验（含 safety_identifier: null）", async () => {
     reply = () => json(200, load("image.gpt-image-2-6-sunburst/fixtures/generate.json"));

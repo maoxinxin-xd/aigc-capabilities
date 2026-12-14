@@ -2,7 +2,7 @@
 
 # image.gpt-image-2-6-flare
 
-版本 `1` · 状态 `stable` · 标签 `image` `openai` `gpt-image`
+版本 `3` · 状态 `stable` · 标签 `image` `openai` `gpt-image`
 
 GPT Image 2.6 Flare（OpenAI 官方直连，高速度版本，适合快速出图与高频迭代）：文生图（/images/generations）与图生图/编辑（/images/edits，JSON 传图，最多 16 张参考图，可选蒙版）。同步返回 Base64 图片（data[].b64_json），不支持 response_format=url。
 

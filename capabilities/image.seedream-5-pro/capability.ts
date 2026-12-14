@@ -1,3 +1,4 @@
+import { imageOutput } from "../_shared/media-output.js";
 import { CAPABILITY_SCHEMA_URL, defineCapability, type JsonSchema } from "@miragari/async-exec/core";
 import { ARK_BASE_URL, ARK_ERRORS_DOC, BASE_URL_PATTERN } from "../_shared/ark.js";
 
@@ -63,7 +64,7 @@ export const seedream5Pro = defineCapability({
   $schema: CAPABILITY_SCHEMA_URL,
   schemaVersion: 1,
   id: CAPABILITY_ID,
-  version: "2",
+  version: "3",
   status: "stable",
   tags: ["image", "seedream", "volcengine"],
   verified: {
@@ -269,51 +270,7 @@ export const seedream5Pro = defineCapability({
   "x-model": SEEDREAM_5_PRO_MODEL,
 
   // ───────────────────────── 响应（非流式） ─────────────────────────
-  output: {
-    type: "object",
-    required: ["data"],
-    properties: {
-      created: { type: "integer", description: "创建时间，Unix 秒。" },
-      model: { type: "string", description: "实际使用的模型 ID。" },
-      safety_identifier: { type: "string", description: "请求里传了才回传。" },
-      data: {
-        type: "array",
-        minItems: 1,
-        description: "输出图片。图层拆分时 data[0] 为底图（z_index=0，没有 bounding_box），其后为图层（z_index 从 1 递增，越大越靠上）。",
-        items: {
-          type: "object",
-          properties: {
-            url: { type: "string", description: "response_format=url 时的下载链接，24 小时内有效。" },
-            b64_json: { type: "string", description: "response_format=b64_json 时的图片 Base64。" },
-            size: { type: "string", description: "实际宽高，如 2048x2048。" },
-            output_format: { type: "string", enum: ["png", "jpeg"] },
-            background: { type: "string", enum: ["transparent", "opaque"], description: "实际透明度类型，可能与请求里的 background 不同。" },
-            z_index: { type: "integer", description: "图层叠放顺序：底图 0，图层从 1 起。" },
-            name: { type: "string", description: "图层名称（模型生成的文字，不可信输入）。" },
-            description: { type: "string", description: "图层描述（模型生成的文字，不可信输入）。" },
-            bounding_box: {
-              type: "object",
-              description: "图层在输出底图坐标系中的边界框；底图没有。",
-              properties: {
-                absolute: { type: "array", items: { type: "integer" }, minItems: 4, maxItems: 4, description: "[left, top, right, bottom] 像素，左上角为 (0,0)。" },
-                normalized: { type: "array", items: { type: "integer" }, minItems: 4, maxItems: 4, description: "同上，换算到 [0, 1000]，可还原到任意尺寸的画布。" },
-              },
-            },
-          },
-        },
-      },
-      usage: {
-        type: "object",
-        description: "用量：generated_images 为成功生成的图片数（计费依据），output_tokens = Σ(宽×高)/256。",
-        properties: {
-          generated_images: { type: "integer" },
-          input_images: { type: "integer" },
-          output_tokens: { type: "integer" },
-          total_tokens: { type: "integer" },
-        },
-      },
-    },
-  },
+  output: imageOutput,
 
   // ───────────────────────── 执行方式 ─────────────────────────
   execution: {
