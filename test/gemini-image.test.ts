@@ -8,6 +8,7 @@ import { afterEach, describe, it } from "node:test";
 import { createExecutor, Executor, MemoryStore, type CapabilityDef, type Task } from "@miragari/async-exec";
 import { GEMINI_BASE_URL } from "../capabilities/_shared/gemini-image.js";
 import { gemini31FlashImage } from "../capabilities/image.gemini-3-1-flash-image/capability.js";
+import { geminiNanoBanana21 } from "../capabilities/image.gemini-nano-banana-2-1/capability.js";
 import { gemini3ProImage } from "../capabilities/image.gemini-3-pro-image/capability.js";
 
 const KEY = "fake-gemini-key-for-tests";
@@ -63,6 +64,30 @@ describe("Google Gemini 生图：定义", () => {
       assert.equal(def.verified?.date, "2026-12-03");
     });
   }
+});
+
+describe("Gemini Nano Banana 2.1", () => {
+  it("注册零警告、未实测保持 experimental，请求发往官方模型 ID", async () => {
+    const r = new Executor({ store: new MemoryStore() }).register(geminiNanoBanana21);
+    assert.deepEqual(r.warnings, []);
+    assert.equal(geminiNanoBanana21.status, "experimental");
+    assert.equal(geminiNanoBanana21.verified, undefined);
+    const imageConfig = { aspectRatio: "8:1", imageSize: "4K" };
+    const t = await run(geminiNanoBanana21, {
+      contents: [{ parts: [{ text: "x" }] }],
+      generationConfig: { responseModalities: ["IMAGE"], imageConfig },
+    });
+    assert.equal(t.status, "succeeded", JSON.stringify(t.error));
+    assert.equal(calls[0]!.url, `${GEMINI_BASE_URL}/models/gemini-nano-banana-2.1:generateContent`);
+    assert.deepEqual(calls[0]!.body.generationConfig.imageConfig, imageConfig);
+  });
+
+  it("不支持 512 档位，本地拒绝", async () => {
+    await rejected(geminiNanoBanana21, {
+      contents: [{ parts: [{ text: "x" }] }],
+      generationConfig: { imageConfig: { imageSize: "512" } },
+    }, /imageSize|enum/i);
+  });
 });
 
 describe("Google Gemini 生图：请求形状、代理覆盖与鉴权", () => {

@@ -17,6 +17,7 @@ import { gptImage26Sunburst } from "../capabilities/image.gpt-image-2-6-sunburst
 import { gptImage26Flare } from "../capabilities/image.gpt-image-2-6-flare/capability.js";
 import { gemini3ProImage } from "../capabilities/image.gemini-3-pro-image/capability.js";
 import { gemini31FlashImage } from "../capabilities/image.gemini-3-1-flash-image/capability.js";
+import { geminiNanoBanana21 } from "../capabilities/image.gemini-nano-banana-2-1/capability.js";
 import { qwenImage3Pro } from "../capabilities/image.qwen-image-3-pro/capability.js";
 import { wan27ImagePro } from "../capabilities/image.wan-2-7-image-pro/capability.js";
 import { wan27T2v } from "../capabilities/video.wan-2-7-t2v/capability.js";
@@ -36,6 +37,7 @@ export {
   gptImage26Flare,
   gemini3ProImage,
   gemini31FlashImage,
+  geminiNanoBanana21,
   qwenImage3Pro,
   wan27ImagePro,
   wan27T2v,
@@ -50,7 +52,7 @@ export { SEEDREAM_5_PRO_MODEL, IMAGES_PATH } from "../capabilities/image.seedrea
 export { SEEDREAM_5_5_MODEL } from "../capabilities/image.seedream-5-5/capability.js";
 export { seedance25, SEEDANCE_2_5, SEEDANCE_2_5_FLASH, TASKS_PATH, type SeedanceVariant } from "../capabilities/_shared/seedance-2-5.js";
 export { openaiImage26, GPT_IMAGE_2_6_SUNBURST, GPT_IMAGE_2_6_FLARE, OPENAI_BASE_URL, type OpenAIImageVariant } from "../capabilities/_shared/openai-image.js";
-export { geminiImage, GEMINI_3_PRO_IMAGE, GEMINI_3_1_FLASH_IMAGE, GEMINI_BASE_URL, type GeminiImageVariant } from "../capabilities/_shared/gemini-image.js";
+export { geminiImage, GEMINI_3_PRO_IMAGE, GEMINI_3_1_FLASH_IMAGE, GEMINI_NANO_BANANA_2_1, GEMINI_BASE_URL, type GeminiImageVariant } from "../capabilities/_shared/gemini-image.js";
 export { DASHSCOPE_BASE_URL, DASHSCOPE_DOCS } from "../capabilities/_shared/dashscope.js";
 export { QWEN_IMAGE_3_PRO_MODEL, DASHSCOPE_MULTIMODAL_PATH } from "../capabilities/image.qwen-image-3-pro/capability.js";
 export { WAN_2_7_IMAGE_PRO_MODEL } from "../capabilities/image.wan-2-7-image-pro/capability.js";
@@ -73,6 +75,7 @@ export const capabilities: readonly CapabilityDef[] = [
   gptImage26Flare,
   gemini3ProImage,
   gemini31FlashImage,
+  geminiNanoBanana21,
   qwenImage3Pro,
   wan27ImagePro,
   wan27T2v,

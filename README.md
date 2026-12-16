@@ -20,6 +20,7 @@
 | `image.gpt-image-2-6-flare` | OpenAI GPT Image 2.6 Flare（同步，高速度） | `generate` 文生图 · `edit` 图生图/蒙版编辑（JSON） | ✅ 已实测（`stable`） |
 | `image.gemini-3-pro-image` | Google Gemini 3 Pro Image（同步，支持通过 `BASE_URL` 走兼容代理） | 单一协议（`contents` 支持文生图/图生图） | ✅ 已实测（`stable`） |
 | `image.gemini-3-1-flash-image` | Google Gemini 3.1 Flash Image（同步，支持通过 `BASE_URL` 走兼容代理） | 同上，支持 512–4K 与超宽/超长比例 | ✅ 已实测（`stable`） |
+| `image.gemini-nano-banana-2-1` | Google Gemini Nano Banana 2.1（同步，支持通过 `BASE_URL` 走兼容代理） | 同上，1K–4K 与超宽/超长比例 | 🧪 未实测（`experimental`） |
 | `image.qwen-image-3-pro` | 阿里云百炼通义千问图像 3.0 Pro（同步） | 单一协议（`messages` 支持文生图/图生图） | ✅ 已实测（`stable`） |
 | `image.wan-2-7-image-pro` | 阿里云百炼通义万相 2.7 Image Pro（同步） | 单一协议（`messages` 支持文生图/多图参考/思考模式） | ✅ 已实测（`stable`） |
 | `video.wan-2-7-t2v` | 阿里云百炼通义万相 2.7 文生视频（异步任务） | 单一协议（720P/1080P，`ratio` 比例，2–15 秒，可选音频） | ✅ 已实测（`stable`） |

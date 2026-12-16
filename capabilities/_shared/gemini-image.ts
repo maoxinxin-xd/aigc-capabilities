@@ -77,6 +77,17 @@ export const GEMINI_3_1_FLASH_IMAGE: GeminiImageVariant = {
   },
 };
 
+/** 官方模型页：1K / 2K / 4K、最多 14 张参考图；本仓库未做计费实测，所以不写 verified。 */
+export const GEMINI_NANO_BANANA_2_1: GeminiImageVariant = {
+  id: "image.gemini-nano-banana-2-1",
+  model: "gemini-nano-banana-2.1",
+  title: "Gemini Nano Banana 2.1",
+  summary: "Flash 级速度与成本的生图与多图编辑，支持 1K/2K/4K 与超宽/超长比例",
+  aspectRatios: RATIOS,
+  imageSizes: ["1K", "2K", "4K"],
+  testFile: "test/gemini-image.test.ts",
+};
+
 const TEXT_PART: JsonSchema = {
   type: "object",
   additionalProperties: false,
@@ -277,14 +288,14 @@ export function geminiImage(v: GeminiImageVariant): CapabilityDef {
       {
         text: "API Key 通过请求头 x-goog-api-key 传递，不拼接在 URL query 中；BASE_URL 默认指向 Google 官方 Gemini Developer API，走兼容代理时可覆盖 BASE_URL。",
         enforcedBy: "sdk",
-        verified: "2026-12-03",
+        ...(v.verified ? { verified: "2026-12-03" } : {}),
         evidence: [GEMINI_DOCS.api, v.testFile],
       },
       {
         text: `imageConfig.aspectRatio 仅允许 ${v.aspectRatios.join(" / ")}，imageConfig.imageSize 仅允许 ${v.imageSizes.join(" / ")}（Pro 实测不支持 512）；inlineData.data 必须是纯 Base64（不带 data:image/...;base64, 前缀）。`,
         fields: ["contents", "generationConfig"],
         enforcedBy: "sdk",
-        verified: "2026-12-03",
+        ...(v.verified ? { verified: "2026-12-03" } : {}),
         evidence: [GEMINI_DOCS.image, "capabilities/image.gemini-3-pro-image/fixtures/error-invalid-argument.json", v.testFile],
       },
       {

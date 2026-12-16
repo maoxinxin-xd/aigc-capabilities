@@ -2,6 +2,13 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循 [SemVer](https://semver.org/)（0.x 阶段次版本号可能包含不兼容变更）。
 
+## [0.3.0] — 2026-12-16
+
+### 新增能力 / Added Capabilities
+
+- `image.gemini-nano-banana-2-1`（`gemini-nano-banana-2.1`，`generateContent`，1K/2K/4K，14 种画幅）。依据官方模型页，未做计费实测，状态为 `experimental`。
+- 入口新增导出 `geminiNanoBanana21`、`GEMINI_NANO_BANANA_2_1`。
+
 ## [0.2.2] — 2026-12-14
 
 ### 修复 / Fixed

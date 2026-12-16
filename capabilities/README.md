@@ -12,6 +12,7 @@
 | [`image.gpt-image-2-6-flare/`](image.gpt-image-2-6-flare/) | OpenAI GPT Image 2.6 Flare（官方直连）：文生图 / JSON 图生图编辑（高速度） | ✅ 已实测（`stable` v1） |
 | [`image.gemini-3-pro-image/`](image.gemini-3-pro-image/) | Google Gemini 3 Pro Image（Gemini API 标准协议）：文生图 / 图生图编辑 | ✅ 已实测（`stable` v1） |
 | [`image.gemini-3-1-flash-image/`](image.gemini-3-1-flash-image/) | Google Gemini 3.1 Flash Image（Gemini API 标准协议）：快速生图 / 扩展宽长比 | ✅ 已实测（`stable` v1） |
+| [`image.gemini-nano-banana-2-1/`](image.gemini-nano-banana-2-1/) | Google Gemini Nano Banana 2.1（Gemini API 标准协议）：生图 / 多图编辑 | 🧪 未实测（`experimental` v2） |
 | [`image.qwen-image-3-pro/`](image.qwen-image-3-pro/) | 阿里云百炼通义千问图像 3.0 Pro（DashScope 直连）：文生图 / 图生图编辑 | ✅ 已实测（`stable` v1） |
 | [`image.wan-2-7-image-pro/`](image.wan-2-7-image-pro/) | 阿里云百炼通义万相 2.7 Image Pro（DashScope 直连）：文生图 / 多图参考 / 思考模式 | ✅ 已实测（`stable` v1） |
 | [`video.wan-2-7-t2v/`](video.wan-2-7-t2v/) | 阿里云百炼通义万相 2.7 文生视频（DashScope 异步直连） | ✅ 已实测（`stable` v1） |

@@ -21,6 +21,7 @@ and its verification status. Submit, get a taskId at once, and let the executor 
 | `image.gpt-image-2-6-flare` | OpenAI GPT Image 2.6 Flare (synchronous, fast) | `generate` text-to-image · `edit` JSON image/mask editing | ✅ live-verified (`stable`) |
 | `image.gemini-3-pro-image` | Google Gemini 3 Pro Image (synchronous, supports compatible proxies via `BASE_URL`) | single schema (`contents` for text/image-to-image) | ✅ live-verified (`stable`) |
 | `image.gemini-3-1-flash-image` | Google Gemini 3.1 Flash Image (synchronous, supports compatible proxies via `BASE_URL`) | same, with 512–4K and ultrawide/ultratall ratios | ✅ live-verified (`stable`) |
+| `image.gemini-nano-banana-2-1` | Google Gemini Nano Banana 2.1 (synchronous, supports compatible proxies via `BASE_URL`) | same, 1K–4K and ultrawide/ultratall ratios | 🧪 not live-verified (`experimental`) |
 | `image.qwen-image-3-pro` | Alibaba DashScope Qwen Image 3.0 Pro (synchronous) | single schema (`messages` for text/image-to-image) | ✅ live-verified (`stable`) |
 | `image.wan-2-7-image-pro` | Alibaba DashScope Wan 2.7 Image Pro (synchronous) | single schema (`messages` with `1K`/`2K`/`4K` and `thinking_mode`) | ✅ live-verified (`stable`) |
 | `video.wan-2-7-t2v` | Alibaba DashScope Wan 2.7 Text-to-Video (async jobs) | single schema (720P/1080P, `ratio`, 2–15s, optional audio) | ✅ live-verified (`stable`) |
